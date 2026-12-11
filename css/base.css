@@ -106,6 +106,19 @@ h3 {
   line-height: 1.2;
 }
 
+/* Lange deutsche Wörter (z. B. «Stammdatenmanagement») auf kleinen Bildschirmen trennen */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+p,
+li {
+  overflow-wrap: break-word;
+}
+
 p {
   margin: 0 0 var(--space-3);
   max-width: 68ch;

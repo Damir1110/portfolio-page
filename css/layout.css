@@ -208,17 +208,20 @@
   grid-row: span 2;
 }
 
-.bento__tile--stat {
+/* Reihe 1–2: Text (4) + Foto (2) · Reihe 3: zwei Zahlen + Status · Reihe 4: Freizeit + Sprachen */
+.bento__tile--photo {
   grid-column: span 2;
+  grid-row: span 2;
 }
 
+.bento__tile--stat,
 .bento__tile--status {
   grid-column: span 2;
 }
 
 .bento__tile--languages,
 .bento__tile--free {
-  grid-column: span 2;
+  grid-column: span 3;
 }
 
 .bento__tile--marquee {
@@ -236,6 +239,15 @@
 .map-wrapper {
   position: sticky;
   top: calc(var(--header-height) + var(--space-4));
+}
+
+/* Grid-Kinder dürfen schmaler werden als ihr Inhalt (verhindert Überlauf) */
+.experience > *,
+.gh-layout > *,
+.contact > *,
+.gh-auth > *,
+.bento > * {
+  min-width: 0;
 }
 
 /* Grids ------------------------------------------------------------------- */

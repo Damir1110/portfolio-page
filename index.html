@@ -16,6 +16,7 @@
   <!-- Eigene Stylesheets, nach Verantwortung getrennt -->
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -38,14 +39,6 @@
         <ul class="nav__list">
           <li><a class="nav__link" href="#about">Über mich</a></li>
         </ul>
-        <div class="nav__tools">
-          <button class="kbd-button" type="button" data-palette-open aria-haspopup="dialog">
-            <span>Suchen</span><kbd>⌘K</kbd>
-          </button>
-          <button class="theme-toggle" type="button" aria-label="Dunkles Farbschema einschalten" data-theme-toggle>
-            <span class="theme-toggle__dot" aria-hidden="true"></span>
-          </button>
-        </div>
       </div>
     </nav>
   </header>
@@ -68,10 +61,6 @@
         <div class="hero__actions">
           <a class="btn btn--primary" href="#about">Mehr über mich</a>
         </div>
-        <p class="hero__hint">
-          <span class="hero__hint-pointer">Fahr mit der Maus über das Netz, um Fachbereich und IT zu verbinden.</span>
-          <span class="hero__hint-touch">Tippe ins Netz, um Fachbereich und IT zu verbinden.</span>
-        </p>
       </div>
     </section>
 
@@ -94,6 +83,14 @@
               Führungserfahrung habe ich als Gruppenführer im Militär und als Tutor an der BFH gesammelt.
             </p>
           </article>
+
+          <figure class="bento__tile bento__tile--photo">
+            <img class="bento__photo" src="assets/damir-800.webp"
+                 srcset="assets/damir-480.webp 480w, assets/damir-800.webp 800w"
+                 sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 33vw"
+                 width="800" height="1000" loading="lazy" decoding="async"
+                 alt="Damir Hasanovic im weissen Hemd am Schreibtisch, lächelnd">
+          </figure>
 
           <article class="bento__tile bento__tile--stat">
             <span class="stat__value" data-count="1000" data-suffix="+">1000+</span>
@@ -129,8 +126,9 @@
           <article class="bento__tile bento__tile--marquee" aria-label="Werkzeuge und Methoden">
             <div class="marquee" data-marquee>
               <ul class="marquee__track">
-                <li>SAP PM</li><li>SAP Ariba</li><li>SAP Fiori</li><li>ITIL 4</li><li>BPMN 2.0</li>
-                <li>Scrum</li><li>HERMES</li><li>SQL</li><li>Python</li><li>Figma</li><li>Git</li>
+                <li>SAP PM</li><li>SAP Ariba</li><li>SAP Fiori</li><li>ITIL 4</li><li>BPMN 2.0</li><li>Scrum</li><li>HERMES</li><li>SQL</li><li>Python</li><li>Figma</li><li>Git</li>
+                <!-- Zweiter Durchlauf für die nahtlose Endlosschleife, für Screenreader ausgeblendet -->
+                <li aria-hidden="true">SAP PM</li><li aria-hidden="true">SAP Ariba</li><li aria-hidden="true">SAP Fiori</li><li aria-hidden="true">ITIL 4</li><li aria-hidden="true">BPMN 2.0</li><li aria-hidden="true">Scrum</li><li aria-hidden="true">HERMES</li><li aria-hidden="true">SQL</li><li aria-hidden="true">Python</li><li aria-hidden="true">Figma</li><li aria-hidden="true">Git</li>
               </ul>
             </div>
           </article>
