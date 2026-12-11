@@ -1,0 +1,204 @@
+/* ==========================================================================
+   base.css – Design-Tokens, Reset, Typografie
+   Konzept «Schnittstelle»: Fachbereich (Safran) trifft IT (Kobalt).
+   ========================================================================== */
+
+:root {
+  /* Farben – Light */
+  --color-bg: #f1f3ef;
+  --color-surface: #ffffff;
+  --color-surface-alt: #e7ebe5;
+  --color-ink: #14213d;
+  --color-text: #14213d;
+  --color-text-muted: #556073;
+  --color-line: #d3d9d1;
+  --color-business: #e8a317;
+  --color-it: #2b50e8;
+  --color-on-ink: #f1f3ef;
+  --color-error: #b42318;
+  --color-success: #13804a;
+  --gradient-bridge: linear-gradient(90deg, var(--color-business), var(--color-it));
+
+  /* Typografie */
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --fs-h2: clamp(2.2rem, 1.5rem + 3vw, 4rem);
+  --fs-hero: clamp(3.4rem, 1rem + 8.2vw, 9rem);
+
+  /* Abstände & Formen */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: clamp(4rem, 3rem + 4vw, 7rem);
+  --radius-lg: 28px;
+  --radius: 16px;
+  --radius-sm: 8px;
+  --header-height: 68px;
+  --container: 1200px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 220ms var(--ease-out);
+}
+
+[data-theme="dark"] {
+  --color-bg: #0e1a2e;
+  --color-surface: #15243c;
+  --color-surface-alt: #12203a;
+  --color-ink: #e9edf3;
+  --color-text: #e9edf3;
+  --color-text-muted: #a3afc2;
+  --color-line: #263a58;
+  --color-business: #f2b940;
+  --color-it: #7d97ff;
+  --color-on-ink: #0e1a2e;
+  --color-error: #ff8f85;
+  --color-success: #6fd39a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--space-3));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  transition: background-color var(--transition), color var(--transition);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+  max-width: 68ch;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--color-business);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--color-it);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-it);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-business);
+  color: #14213d;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--color-line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-family: var(--font-body);
+  font-size: 0.78em;
+  text-align: center;
+  background: var(--color-surface);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -100px;
+  z-index: 200;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

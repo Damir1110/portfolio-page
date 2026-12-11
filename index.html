@@ -3,83 +3,137 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Damir Hasanovic – Wirtschaftsinformatik Portfolio</title>
-  <meta name="description" content="Portfolio von Damir Hasanovic, Student Wirtschaftsinformatik an der BFH: Projekte, Erfahrung, Skills und GitHub-Repositories.">
-  <meta name="theme-color" content="#1f4e79">
+  <title>Damir Hasanovic – zwischen Fachbereich und IT</title>
+  <meta name="description" content="Portfolio von Damir Hasanovic, Wirtschaftsinformatik-Student an der BFH: SAP, Prozesse, Projekte. Werdegang, Skills, Projekte und GitHub-Repositories.">
+  <meta name="theme-color" content="#f1f3ef">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
+  <!-- Schriften: Bricolage Grotesque (variabel, für Titel) und IBM Plex Sans (Fliesstext) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+  <!-- Eigene Stylesheets, nach Verantwortung getrennt -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <div class="scroll-progress" aria-hidden="true" data-scroll-progress></div>
 
   <header class="site-header">
     <nav class="nav container" aria-label="Hauptnavigation">
-      <a class="nav__brand" href="#hero">DH<span class="nav__brand-dot">.</span></a>
+      <a class="nav__brand" href="#hero" aria-label="Zum Seitenanfang">
+        <span class="nav__brand-mark nav__brand-mark--business"></span>
+        <span class="nav__brand-mark nav__brand-mark--it"></span>
+        Damir Hasanovic
+      </a>
 
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
         <span class="nav__toggle-bar"></span>
         <span class="nav__toggle-bar"></span>
-        <span class="nav__toggle-bar"></span>
       </button>
 
-      <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="#about">Über mich</a></li>
-        <li>
-          <button class="theme-toggle" type="button" aria-label="Farbmodus wechseln" data-theme-toggle>
-            <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">Über mich</a></li>
+        </ul>
+        <div class="nav__tools">
+          <button class="kbd-button" type="button" data-palette-open aria-haspopup="dialog">
+            <span>Suchen</span><kbd>⌘K</kbd>
           </button>
-        </li>
-      </ul>
+          <button class="theme-toggle" type="button" aria-label="Dunkles Farbschema einschalten" data-theme-toggle>
+            <span class="theme-toggle__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
     </nav>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="hero">
+    <!-- HERO: interaktives Netz Fachbereich ↔ IT -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
       <div class="container hero__inner">
-        <div class="hero__text reveal">
-          <p class="eyebrow">Wirtschaftsinformatik · BFH · Bern</p>
-          <h1 class="hero__title">Damir Hasanovic</h1>
-          <p class="hero__lead">
-            Ich verbinde Business und IT: von SAP-Stammdaten und Testing über
-            Projektmanagement bis zur digitalen Transformation.
-          </p>
-          <p class="hero__rotator" aria-live="polite">
-            Fokus: <span class="hero__rotator-word" data-rotator></span>
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#about">Mehr über mich</a>
-          </div>
+        <p class="hero__poles" aria-hidden="true">
+          <span class="pole pole--business">Fachbereich</span>
+          <span class="pole__line"></span>
+          <span class="pole pole--it">IT</span>
+        </p>
+        <h1 class="hero__title" id="hero-title" data-kinetic>Damir Hasanovic</h1>
+        <p class="hero__lead">
+          Ich übersetze zwischen Fachbereich und IT: saubere Stammdaten in SAP,
+          getestete Systeme und Projekte, die im Alltag funktionieren.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#about">Mehr über mich</a>
         </div>
-        <div class="hero__card reveal" aria-hidden="true">
-          <div class="stat-grid" data-stats></div>
-        </div>
+        <p class="hero__hint">
+          <span class="hero__hint-pointer">Fahr mit der Maus über das Netz, um Fachbereich und IT zu verbinden.</span>
+          <span class="hero__hint-touch">Tippe ins Netz, um Fachbereich und IT zu verbinden.</span>
+        </p>
       </div>
     </section>
 
-    <!-- ÜBER MICH -->
-    <section class="section" id="about">
+    <!-- ÜBER MICH: Bento-Raster -->
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <h2 class="section__title reveal">Über mich</h2>
-        <div class="about reveal">
-          <div class="about__text">
-            <p>
-              Ich studiere Wirtschaftsinformatik an der Berner Fachhochschule und schliesse
-              voraussichtlich im Sommer 2027 ab. Mein Weg führte über eine kaufmännische Lehre
-              mit Berufsmatur, Sachbearbeitung und Stationen bei CSL Behring und der BLS, wo ich
-              mit SAP PM, SAP Fiori und SAP Ariba gearbeitet habe.
+        <h2 class="section__title" id="about-title">Über mich</h2>
+        <div class="bento">
+          <article class="bento__tile bento__tile--story">
+            <p class="bento__big">
+              Wirtschaftsinformatik an der BFH, Abschluss im Sommer 2027.
             </p>
             <p>
-              Mich interessiert die Schnittstelle zwischen Fachbereich und IT: Prozesse verstehen,
-              Anforderungen sauber aufnehmen und Lösungen so umsetzen, dass sie im Alltag funktionieren.
-              Führungserfahrung habe ich als Gruppenführer im Militär und als Captain im Fussballclub gesammelt.
+              Mein Weg führte über die kaufmännische Lehre mit Berufsmaturität und mehrere Jahre
+              Sachbearbeitung zu Projekten im SAP-Umfeld bei CSL Behring und der BLS. Dort habe ich
+              Stammdaten bereinigt, Anwender im 1st-Level-Support unterstützt und SAP Ariba vor der
+              Einführung getestet.
             </p>
-          </div>
-          <ul class="about__facts">
-            <li><span class="about__label">Standort</span> Bern</li>
-            <li><span class="about__label">Sprachen</span> Deutsch, Bosnisch/Kroatisch/Serbisch, Englisch (B2), Französisch (B2)</li>
-            <li><span class="about__label">Interessen</span> Fussball, Fitness, Kochen, Reisen, neue Technologien &amp; KI-Tools</li>
-          </ul>
+            <p>
+              Führungserfahrung habe ich als Gruppenführer im Militär und als Tutor an der BFH gesammelt.
+            </p>
+          </article>
+
+          <article class="bento__tile bento__tile--stat">
+            <span class="stat__value" data-count="1000" data-suffix="+">1000+</span>
+            <span class="stat__label">Lieferanten in SAP Ariba erfasst</span>
+          </article>
+
+          <article class="bento__tile bento__tile--stat bento__tile--it">
+            <span class="stat__value" data-count="2.5" data-suffix="+">2.5+</span>
+            <span class="stat__label">Jahre Projekterfahrung im SAP-Umfeld</span>
+          </article>
+
+          <article class="bento__tile bento__tile--status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <p><strong>Offen für den Berufseinstieg</strong><br>
+              ab Januar 2027, 80–100 %, Region Bern</p>
+          </article>
+
+          <article class="bento__tile bento__tile--free">
+            <h3 class="bento__heading">Neben der Arbeit</h3>
+            <p>Fussball, Fitness, Kochen, Schwimmen, Reisen und neue KI-Tools ausprobieren.</p>
+          </article>
+
+          <article class="bento__tile bento__tile--languages">
+            <h3 class="bento__heading">Sprachen</h3>
+            <ul class="lang-list">
+              <li><span>Deutsch</span><span class="lang-list__level">Muttersprache</span></li>
+              <li><span>Bosnisch/Kroatisch/Serbisch</span><span class="lang-list__level">Muttersprache</span></li>
+              <li><span>Englisch</span><span class="lang-list__level">B2</span></li>
+              <li><span>Französisch</span><span class="lang-list__level">B2</span></li>
+            </ul>
+          </article>
+
+          <article class="bento__tile bento__tile--marquee" aria-label="Werkzeuge und Methoden">
+            <div class="marquee" data-marquee>
+              <ul class="marquee__track">
+                <li>SAP PM</li><li>SAP Ariba</li><li>SAP Fiori</li><li>ITIL 4</li><li>BPMN 2.0</li>
+                <li>Scrum</li><li>HERMES</li><li>SQL</li><li>Python</li><li>Figma</li><li>Git</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -88,7 +142,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p>&copy; <span data-year></span> Damir Hasanovic</p>
+      <p>&copy; <span data-year></span> Damir Hasanovic, Bern</p>
       <ul class="site-footer__links" data-social></ul>
     </div>
   </footer>

@@ -1,0 +1,312 @@
+/* ==========================================================================
+   layout.css – Seitenraster: Container, Header, Hero, Sections, Grids
+   ========================================================================== */
+
+.container {
+  width: min(100% - 2 * var(--space-4), var(--container));
+  margin-inline: auto;
+}
+
+/* Scroll-Fortschritt: Brücke von Fachbereich zu IT ------------------------ */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: 3px;
+  background: var(--gradient-bridge);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+/* Header & Navigation ----------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__brand-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.nav__brand-mark--business {
+  background: var(--color-business);
+}
+
+.nav__brand-mark--it {
+  margin-left: -7px;
+  margin-right: 0.35rem;
+  background: var(--color-it);
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .nav__brand-mark--it {
+  mix-blend-mode: screen;
+}
+
+.nav__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.nav__list {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.nav__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav__link {
+  position: relative;
+  padding-block: var(--space-1);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient-bridge);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--color-text);
+}
+
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav__toggle {
+  display: none;
+}
+
+/* Hero -------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-height));
+  display: grid;
+  align-items: end;
+  padding-block: var(--space-5) var(--space-6);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.hero__inner {
+  pointer-events: none;
+}
+
+.hero__inner a,
+.hero__inner button {
+  pointer-events: auto;
+}
+
+.hero__title {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: var(--fs-hero);
+  font-weight: 760;
+  font-variation-settings: "wdth" 88, "opsz" 96;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  max-width: 9ch;
+}
+
+.hero__lead {
+  max-width: 46ch;
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* Sections ---------------------------------------------------------------- */
+.section {
+  padding-block: var(--space-6);
+}
+
+.section--alt {
+  background: var(--color-surface-alt);
+}
+
+.section__title {
+  font-size: var(--fs-h2);
+  font-variation-settings: "wdth" 90, "opsz" 72;
+  margin-bottom: var(--space-4);
+}
+
+.section__intro {
+  max-width: 60ch;
+  color: var(--color-text-muted);
+}
+
+/* Bento-Raster (Über mich) ------------------------------------------------ */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: minmax(150px, auto);
+  gap: var(--space-3);
+}
+
+.bento__tile--story {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+.bento__tile--stat {
+  grid-column: span 2;
+}
+
+.bento__tile--status {
+  grid-column: span 2;
+}
+
+.bento__tile--languages,
+.bento__tile--free {
+  grid-column: span 2;
+}
+
+.bento__tile--marquee {
+  grid-column: 1 / -1;
+}
+
+/* Werdegang --------------------------------------------------------------- */
+.experience {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.map-wrapper {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-4));
+}
+
+/* Grids ------------------------------------------------------------------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-3);
+}
+
+.gh-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* Kontakt ----------------------------------------------------------------- */
+.section--contact {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.contact__title {
+  font-size: var(--fs-h2);
+  font-variation-settings: "wdth" 85, "opsz" 96;
+}
+
+/* Footer ------------------------------------------------------------------ */
+.site-footer {
+  padding-block: var(--space-4);
+  background: var(--color-ink);
+  color: color-mix(in srgb, var(--color-on-ink) 70%, transparent);
+  font-size: var(--fs-sm);
+  border-top: 1px solid color-mix(in srgb, var(--color-on-ink) 15%, transparent);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.site-footer__inner p {
+  margin: 0;
+}
+
+.site-footer__links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.site-footer kbd {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--color-on-ink) 30%, transparent);
+  color: var(--color-on-ink);
+}
