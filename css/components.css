@@ -191,7 +191,7 @@
 /* Kinetische Typografie: jeder Buchstabe reagiert auf die Maus */
 .kinetic__char {
   display: inline-block;
-  font-variation-settings: "wght" var(--wght, 760), "wdth" var(--wdth, 88), "opsz" 96;
+  font-variation-settings: "wght" var(--wght, 760), "wdth" var(--wdth, 96), "opsz" 96;
   transition: font-variation-settings 380ms var(--ease-out), color 380ms var(--ease-out);
 }
 
@@ -275,7 +275,7 @@
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 2rem + 3vw, 4.2rem);
   font-weight: 800;
-  font-variation-settings: "wdth" 80, "opsz" 96;
+  font-variation-settings: "wdth" 92, "opsz" 96;
   line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -639,7 +639,7 @@
 .project__title {
   margin: 0;
   font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem);
-  font-variation-settings: "wdth" 88, "opsz" 72;
+  font-variation-settings: "wdth" 96, "opsz" 72;
   transition: padding-left 380ms var(--ease-out), color var(--transition);
 }
 

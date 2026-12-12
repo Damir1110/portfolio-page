@@ -156,9 +156,10 @@
   margin: var(--space-3) 0 var(--space-4);
   font-size: var(--fs-hero);
   font-weight: 760;
-  font-variation-settings: "wdth" 88, "opsz" 96;
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  font-variation-settings: "wdth" 96, "opsz" 96;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  hyphens: none;
   max-width: 9ch;
 }
 
@@ -186,7 +187,7 @@
 
 .section__title {
   font-size: var(--fs-h2);
-  font-variation-settings: "wdth" 90, "opsz" 72;
+  font-variation-settings: "wdth" 96, "opsz" 72;
   margin-bottom: var(--space-4);
 }
 
@@ -288,7 +289,7 @@
 
 .contact__title {
   font-size: var(--fs-h2);
-  font-variation-settings: "wdth" 85, "opsz" 96;
+  font-variation-settings: "wdth" 94, "opsz" 96;
 }
 
 /* Footer ------------------------------------------------------------------ */
