@@ -1,4 +1,4 @@
-// Allgemeine UI: Farbschema, Navigation und Fusszeile. Animationen folgen im nächsten Commit.
+// Allgemeine UI: Farbschema, Navigation, Scroll-Fortschritt, Kennzahlen, Footer.
 import { CONFIG } from '../config.js';
 import { el, prefersReducedMotion } from '../utils.js';
 
@@ -80,6 +80,56 @@ export function initNavigation() {
     const section = document.querySelector(link.hash);
     if (section) observer.observe(section);
   });
+}
+
+/* Scroll-Fortschritt ------------------------------------------------------ */
+export function initScrollProgress() {
+  const bar = document.querySelector('[data-scroll-progress]');
+  if (!bar) return;
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.setProperty('--progress', max > 0 ? (window.scrollY / max).toFixed(4) : 0);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  update();
+}
+
+/* Kennzahlen zählen hoch, sobald sie sichtbar werden ---------------------- */
+export function initStats() {
+  const values = document.querySelectorAll('[data-count]');
+  if (!values.length || prefersReducedMotion()) return;
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      animateCount(entry.target);
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.6 });
+
+  values.forEach((value) => {
+    value.textContent = `0${value.dataset.suffix ?? ''}`;
+    observer.observe(value);
+  });
+}
+
+function animateCount(node) {
+  const target = Number(node.dataset.count);
+  const decimals = Number.isInteger(target) ? 0 : 1;
+  const duration = 1400;
+  const begin = performance.now();
+
+  const step = (now) => {
+    const progress = Math.min((now - begin) / duration, 1);
+    const eased = 1 - (1 - progress) ** 4;
+    node.textContent = `${(target * eased).toFixed(decimals)}${node.dataset.suffix ?? ''}`;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 /* Footer ------------------------------------------------------------------ */
