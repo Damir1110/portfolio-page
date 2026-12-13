@@ -1,4 +1,4 @@
-// Allgemeine UI: Farbschema und Fusszeile. Navigation und Animationen folgen in den nächsten Commits.
+// Allgemeine UI: Farbschema, Navigation und Fusszeile. Animationen folgen im nächsten Commit.
 import { CONFIG } from '../config.js';
 import { el, prefersReducedMotion } from '../utils.js';
 
@@ -50,6 +50,36 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0e1a2e' : '#f1f3ef');
   // Andere Module (Canvas, Diagramme) zeichnen ihre Farben neu
   document.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+}
+
+/* Navigation -------------------------------------------------------------- */
+export function initNavigation() {
+  const toggle = document.querySelector('.nav__toggle');
+  const menu = document.getElementById('nav-menu');
+  const links = [...document.querySelectorAll('.nav__link')];
+
+  const setOpen = (open) => {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
+  };
+
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+  links.forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  menu.querySelector('[data-palette-open]')?.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
+
+  // Aktiven Abschnitt hervorheben
+  const observer = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+      links.forEach((link) => link.classList.toggle('is-active', link.hash === `#${entry.target.id}`));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+
+  links.forEach((link) => {
+    const section = document.querySelector(link.hash);
+    if (section) observer.observe(section);
+  });
 }
 
 /* Footer ------------------------------------------------------------------ */
