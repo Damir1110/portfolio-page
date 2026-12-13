@@ -1385,3 +1385,10 @@
   margin: 0;
   font-weight: 700;
 }
+
+/* Farbschema-Wechsel als Kreis (View Transitions API) ------------------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

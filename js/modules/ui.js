@@ -1,6 +1,56 @@
-// Allgemeine UI: wird in den nächsten Commits um Farbschema, Navigation und Animationen erweitert.
+// Allgemeine UI: Farbschema und Fusszeile. Navigation und Animationen folgen in den nächsten Commits.
 import { CONFIG } from '../config.js';
-import { el } from '../utils.js';
+import { el, prefersReducedMotion } from '../utils.js';
+
+const THEME_KEY = 'portfolio-theme';
+
+/* Farbschema -------------------------------------------------------------- */
+export function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch { /* kein Storage verfügbar */ }
+  const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  applyTheme(saved ?? preferred);
+
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', toggleTheme);
+}
+
+/**
+ * Wechselt das Farbschema. Mit View Transitions API breitet sich das neue Schema
+ * als Kreis vom Klickpunkt (oder von der Bildschirmmitte) über die Seite aus.
+ */
+export function toggleTheme(event) {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  const save = () => {
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch { /* ignorieren */ }
+  };
+
+  if (!document.startViewTransition || prefersReducedMotion()) {
+    save();
+    return;
+  }
+
+  const x = event?.clientX || window.innerWidth / 2;
+  const y = event?.clientY || window.innerHeight / 2;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+  const transition = document.startViewTransition(save);
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+    );
+  }).catch(() => {});
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const toggle = document.querySelector('[data-theme-toggle]');
+  toggle?.setAttribute('aria-label', theme === 'dark' ? 'Helles Farbschema einschalten' : 'Dunkles Farbschema einschalten');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0e1a2e' : '#f1f3ef');
+  // Andere Module (Canvas, Diagramme) zeichnen ihre Farben neu
+  document.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+}
 
 /* Footer ------------------------------------------------------------------ */
 export function initFooter() {
