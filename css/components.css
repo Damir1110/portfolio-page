@@ -411,6 +411,32 @@
   color: var(--color-on-ink);
 }
 
+/* Farbpunkte in den Skill-Filtern dienen gleichzeitig als Legende */
+.chip[data-filter="Business"]::before,
+.chip[data-filter="Technik"]::before,
+.chip[data-filter="Methoden"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  vertical-align: 0.05em;
+}
+
+.chip[data-filter="Business"]::before {
+  background: var(--color-business);
+}
+
+.chip[data-filter="Technik"]::before {
+  background: var(--color-it);
+}
+
+.chip[data-filter="Methoden"]::before {
+  background: var(--color-ink);
+  box-shadow: 0 0 0 1px var(--color-surface);
+}
+
 .tag {
   display: inline-block;
   padding: 0.1rem 0.6rem;

@@ -1,5 +1,5 @@
-// Responsives D3-Balkendiagramm mit Animation. Filter und Tooltip folgen im nächsten Commit.
-import { el, loadJson, debounce } from '../utils.js';
+// Responsives D3-Balkendiagramm mit Filter, Animation und Tooltip.
+import { el, loadJson, renderChips, debounce } from '../utils.js';
 
 // Farben kommen aus den CSS-Variablen, damit sie zum Farbschema passen
 const CATEGORY_VARS = { Business: '--color-business', Technik: '--color-it', Methoden: '--color-ink' };
@@ -7,10 +7,13 @@ const categoryColor = (category) =>
   getComputedStyle(document.documentElement).getPropertyValue(CATEGORY_VARS[category] ?? '--color-text-muted').trim();
 
 let skills = [];
+let currentFilter = 'all';
 let container;
+let tooltip;
 
 export async function initSkills() {
   container = document.querySelector('[data-skill-chart]');
+  const filterBar = document.querySelector('[data-skill-filter]');
   if (!container) return;
   if (!window.d3) {
     container.append(el('p', { className: 'status status--error', text: 'Das Diagramm konnte nicht geladen werden. Prüfe die Internetverbindung und lade die Seite neu.' }));
@@ -24,6 +27,16 @@ export async function initSkills() {
     return;
   }
 
+  const categories = [...new Set(skills.map((s) => s.category))];
+  renderChips(
+    filterBar,
+    [{ value: 'all', label: 'Alle' }, ...categories.map((c) => ({ value: c, label: c }))],
+    (value) => { currentFilter = value; draw(); }
+  );
+
+  tooltip = el('div', { className: 'chart__tooltip', attrs: { role: 'tooltip' } });
+  document.body.append(tooltip);
+
   draw();
   // Neu zeichnen, wenn sich die Breite ändert (z. B. Rotation am Handy)
   new ResizeObserver(debounce(draw, 150)).observe(container);
@@ -32,7 +45,9 @@ export async function initSkills() {
 
 function draw() {
   const d3 = window.d3;
-  const data = [...skills].sort((a, b) => b.level - a.level);
+  const data = skills
+    .filter((s) => currentFilter === 'all' || s.category === currentFilter)
+    .sort((a, b) => b.level - a.level);
 
   const width = container.clientWidth;
   if (width === 0) return;
@@ -76,6 +91,8 @@ function draw() {
     .attr('rx', 13)
     .attr('fill', (d) => categoryColor(d.category))
     .attr('width', 0)
+    .on('mousemove', (event, d) => showTooltip(event, `${d.name}: ${d.level}/100 (${d.category})`))
+    .on('mouseleave', hideTooltip)
     .transition()
     .duration(800)
     .delay((_, i) => i * 60)
@@ -87,4 +104,15 @@ function draw() {
     .attr('y', (_, i) => y(i) + barHeight / 2)
     .attr('dy', '0.35em')
     .text((d) => d.level);
+}
+
+function showTooltip(event, text) {
+  tooltip.textContent = text;
+  tooltip.style.setProperty('left', `${event.clientX + 12}px`);
+  tooltip.style.setProperty('top', `${event.clientY - 32}px`);
+  tooltip.classList.add('is-visible');
+}
+
+function hideTooltip() {
+  tooltip.classList.remove('is-visible');
 }
