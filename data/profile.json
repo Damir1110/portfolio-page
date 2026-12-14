@@ -1,0 +1,42 @@
+{
+  "objectType": "Geschäftspartner",
+  "id": "DH-BFH-2027",
+  "title": "Damir Hasanovic",
+  "subtitle": "Wirtschaftsinformatiker (BSc, BFH) in Ausbildung",
+  "status": "Aktiv · offen für Angebote",
+  "groups": [
+    {
+      "label": "Allgemeine Daten",
+      "fields": [
+        { "label": "Name", "value": "Damir Hasanovic" },
+        { "label": "Rolle", "value": "Schnittstelle Business & IT" },
+        { "label": "Standort", "value": "Bern, CH" },
+        { "label": "Ausbildung", "value": "BSc Wirtschaftsinformatik, Abschluss Sommer 2027" }
+      ]
+    },
+    {
+      "label": "Verfügbarkeit",
+      "fields": [
+        { "label": "Eintritt ab", "value": "01.01.2027" },
+        { "label": "Pensum", "value": "80–100 %" },
+        { "label": "Zielrollen", "value": "Business Analyst, Application Support, Junior SAP Consultant, PMO" }
+      ]
+    },
+    {
+      "label": "Kompetenzen",
+      "fields": [
+        { "label": "SAP", "value": "PM, Ariba, Fiori" },
+        { "label": "Methoden", "value": "Scrum, HERMES, IPMA, ITIL 4, BPMN 2.0" },
+        { "label": "Daten", "value": "Stammdaten, SQL, Python, R" },
+        { "label": "Sprachen", "value": "DE, BKS (Muttersprachen), EN B2, FR B2" }
+      ]
+    },
+    {
+      "label": "Referenzen aus der Praxis",
+      "fields": [
+        { "label": "CSL Behring AG", "value": "Stammdaten und 1st-Level-Support SAP PM, 10.2024–12.2025" },
+        { "label": "BLS AG", "value": "Testing SAP Ariba, über 1'000 Lieferanten erfasst, 05.2023–09.2024" }
+      ]
+    }
+  ]
+}

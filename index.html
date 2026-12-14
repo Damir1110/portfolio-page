@@ -80,8 +80,15 @@
     <!-- ÜBER MICH: Bento-Raster -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <h2 class="section__title" id="about-title">Über mich</h2>
-        <div class="bento">
+        <div class="section__head">
+          <h2 class="section__title" id="about-title">Über mich</h2>
+          <button class="record-toggle" type="button" aria-pressed="false" data-record-toggle>
+            <span class="record-toggle__icon" aria-hidden="true"></span>
+            <span data-record-toggle-label>Als SAP-Stammdatensatz anzeigen</span>
+          </button>
+        </div>
+        <div class="record is-hidden" data-record aria-live="polite"></div>
+        <div class="bento" data-bento>
           <article class="bento__tile bento__tile--story">
             <p class="bento__big">
               Wirtschaftsinformatik an der BFH, Abschluss im Sommer 2027.

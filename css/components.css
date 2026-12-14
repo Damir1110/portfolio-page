@@ -1419,3 +1419,161 @@
     opacity: 1;
   }
 }
+
+/* Abschnittskopf mit Aktion ------------------------------------------------ */
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.section__head .section__title {
+  margin-bottom: 0;
+}
+
+.record-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.55rem 1rem;
+  border: 1px dashed var(--color-it);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-it);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.record-toggle:hover,
+.record-toggle[aria-pressed="true"] {
+  background: var(--color-it);
+  color: var(--color-on-ink);
+  border-style: solid;
+}
+
+.record-toggle__icon {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  background: linear-gradient(currentColor, currentColor) 50% 35% / 60% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 70% / 60% 2px no-repeat;
+}
+
+/* SAP-Stammdatensatz -------------------------------------------------------- */
+.record {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  overflow: hidden;
+  view-transition-name: about-content;
+}
+
+.bento {
+  view-transition-name: about-content;
+}
+
+.record__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.record__type {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-sm);
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.record__title {
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+
+.record__subtitle {
+  margin: var(--space-1) 0 0;
+  opacity: 0.85;
+}
+
+.record__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-success) 22%, transparent);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.record__status .status-dot {
+  margin-top: 0;
+}
+
+.record__body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.record__group-title {
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-business);
+  font-size: 1rem;
+}
+
+.record__fields {
+  display: grid;
+  grid-template-columns: minmax(7rem, 38%) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+}
+
+.record__label {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+
+.record__value {
+  min-height: 1.4em;
+  margin: 0;
+  padding: 0.1rem 0.5rem;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-bg);
+  border-radius: 4px 4px 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.record__value.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.12em;
+  background: var(--color-it);
+}
+
+.record__footer {
+  max-width: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}

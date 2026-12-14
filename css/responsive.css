@@ -164,6 +164,10 @@
     padding-left: 0;
   }
 
+  .record__body {
+    grid-template-columns: 1fr;
+  }
+
   .project__body-inner--media {
     grid-template-columns: 1fr;
     gap: 0;
@@ -228,6 +232,16 @@
 
   .bento__tile--photo {
     padding: 0;
+  }
+
+  .record__fields {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .record__label {
+    margin-top: var(--space-2);
+    text-align: left;
   }
 
   .card-grid {
