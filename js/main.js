@@ -1,5 +1,6 @@
 // Einstiegspunkt: initialisiert alle Module.
 import { initTheme, initNavigation, initScrollProgress, initStats, initFooter } from './modules/ui.js';
+import { initKineticType } from './modules/kinetic-type.js';
 import { initHeroNetwork } from './modules/hero-network.js';
 
 document.documentElement.classList.replace('no-js', 'js');
@@ -7,6 +8,7 @@ document.documentElement.classList.replace('no-js', 'js');
 initTheme();
 initNavigation();
 initScrollProgress();
+initKineticType();
 initStats();
 initFooter();
 
