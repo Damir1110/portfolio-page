@@ -39,6 +39,7 @@
       <div class="nav__menu" id="nav-menu">
         <ul class="nav__list">
           <li><a class="nav__link" href="#about">Über mich</a></li>
+          <li><a class="nav__link" href="#experience">Werdegang</a></li>
         </ul>
         <div class="nav__tools">
           <button class="kbd-button" type="button" data-palette-open aria-haspopup="dialog">
@@ -156,6 +157,18 @@
       </div>
     </section>
 
+    <!-- WERDEGANG -->
+    <section class="section section--alt" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <h2 class="section__title" id="experience-title">Werdegang</h2>
+        <div class="filter-bar" role="group" aria-label="Werdegang filtern" data-timeline-filter>
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Alle</button>
+          <button class="chip" type="button" data-filter="work" aria-pressed="false">Beruf</button>
+          <button class="chip" type="button" data-filter="education" aria-pressed="false">Ausbildung</button>
+        </div>
+        <ol class="timeline" data-timeline aria-live="polite"></ol>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

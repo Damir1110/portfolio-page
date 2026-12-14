@@ -4,6 +4,7 @@ import { initKineticType } from './modules/kinetic-type.js';
 import { initHeroNetwork } from './modules/hero-network.js';
 import { initCommandPalette } from './modules/command-palette.js';
 import { initMasterRecord } from './modules/master-record.js';
+import { initExperience } from './modules/experience.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -15,6 +16,9 @@ initStats();
 initFooter();
 initCommandPalette();
 initMasterRecord();
+
+// Datengetriebene Bereiche laden parallel; ein Fehler bremst die anderen nicht aus.
+Promise.allSettled([initExperience()]);
 
 // Schriften abwarten, damit das Canvas die Begriffe in der richtigen Schrift zeichnet
 document.fonts.ready.then(initHeroNetwork);

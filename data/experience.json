@@ -1,0 +1,107 @@
+[
+  {
+    "id": "bfh",
+    "type": "education",
+    "period": "09.2021 – heute",
+    "title": "BSc Wirtschaftsinformatik",
+    "org": "Berner Fachhochschule BFH, Bern",
+    "details": [
+      "Abschluss voraussichtlich Sommer 2027",
+      "Bachelorarbeit «Coach oder Code?»: KI-gestütztes Training im Vergleich zum Personal Trainer",
+      "Module u. a. ITIL 4, Scrum/HERMES/IPMA, Prozessmanagement, Requirements Engineering, Datenanalyse, Cybersecurity",
+      "2022 Tutor: Einführungstag geplant und eine Erstsemesterklasse 80 Studientage begleitet"
+    ],
+    "coords": [46.9445, 7.4405]
+  },
+  {
+    "id": "csl",
+    "type": "work",
+    "period": "10.2024 – 12.2025",
+    "title": "Projektmitarbeiter Stammdatenmanagement",
+    "org": "CSL Behring AG, Bern",
+    "details": [
+      "Pflege und Bereinigung von mehreren tausend Stammdatensätzen in SAP PM",
+      "1st-Level-Support für SAP-PM-Anwender, Weitergabe an den 2nd Level",
+      "Mitarbeit im Archivierungsprozess",
+      "SAP Fiori sowie NiceLabel Designer für Gestaltung und Druck von Etiketten"
+    ],
+    "coords": [46.9629, 7.4669]
+  },
+  {
+    "id": "bls",
+    "type": "work",
+    "period": "05.2023 – 09.2024",
+    "title": "Projektmitarbeiter Datenmanagement",
+    "org": "BLS AG, Bern",
+    "details": [
+      "Testing des neuen Bestellsystems SAP Ariba vor der Einführung: Testfälle durchgeführt, Fehler dokumentiert",
+      "Erfassung und Pflege von über 1'000 Lieferanten in SAP Ariba",
+      "CSR-Projekt: Lieferketten auf Nachhaltigkeit und Normeneinhaltung nachverfolgt"
+    ],
+    "coords": [46.9497, 7.4372]
+  },
+  {
+    "id": "fhnw",
+    "type": "education",
+    "period": "08.2023 – 04.2024",
+    "title": "Semester Wirtschaftsinformatik",
+    "org": "Fachhochschule Nordwestschweiz FHNW, Olten",
+    "details": ["Ein Semester Wirtschaftsinformatik an der FHNW"],
+    "coords": [47.3514, 7.9076]
+  },
+  {
+    "id": "medics",
+    "type": "work",
+    "period": "12.2021 – 12.2022",
+    "title": "Sachbearbeiter Patientenadministration",
+    "org": "Medics Labor AG, Bern",
+    "details": [
+      "Erfassung von Patientendaten und Laboraufträgen im Laborsystem Dorner",
+      "Abklärungen mit Krankenversicherungen zur Kostenübernahme"
+    ],
+    "coords": [46.9385, 7.4215]
+  },
+  {
+    "id": "militaer",
+    "type": "work",
+    "period": "06.2020 – 04.2021",
+    "title": "Büroordonnanz & Gruppenführer",
+    "org": "Schulkanzlei Kaserne Jassbach (Durchdiener)",
+    "details": [
+      "Kanzleiarbeiten, Bewirtschaftung von Archiv, Reglementen und Formularen",
+      "Selbstständige Führung des Kasernen-Kiosks",
+      "Gruppenführer, Verbindungsperson zwischen Miliz und Berufsmilitär"
+    ],
+    "coords": [46.8735, 7.6750]
+  },
+  {
+    "id": "novo",
+    "type": "work",
+    "period": "08.2018 – 06.2020",
+    "title": "Sachbearbeiter",
+    "org": "NOVO Business Consultants AG, Bern",
+    "details": [
+      "Spesenverarbeitung und Kreditorenzahllauf",
+      "Empfang sowie Betreuung und Unterstützung der Lernenden"
+    ],
+    "coords": [46.9480, 7.4474]
+  },
+  {
+    "id": "bms",
+    "type": "education",
+    "period": "08.2018 – 06.2020",
+    "title": "Berufsmaturität Wirtschaft",
+    "org": "WKS Bern (berufsbegleitend)",
+    "details": ["Berufsbegleitend neben der Anstellung bei NOVO Business Consultants"],
+    "coords": [46.9463, 7.4330]
+  },
+  {
+    "id": "lehre",
+    "type": "education",
+    "period": "08.2015 – 08.2018",
+    "title": "Kaufmann EFZ",
+    "org": "WKS Bern · Lehrbetrieb NOVO Business Consultants AG",
+    "details": ["Kaufmännische Grundbildung"],
+    "coords": [46.9475, 7.4480]
+  }
+]
