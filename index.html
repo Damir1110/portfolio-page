@@ -43,6 +43,7 @@
         <ul class="nav__list">
           <li><a class="nav__link" href="#about">Über mich</a></li>
           <li><a class="nav__link" href="#experience">Werdegang</a></li>
+          <li><a class="nav__link" href="#skills">Skills</a></li>
         </ul>
         <div class="nav__tools">
           <button class="kbd-button" type="button" data-palette-open aria-haspopup="dialog">
@@ -178,6 +179,18 @@
         </div>
       </div>
     </section>
+
+    <!-- SKILLS (D3) -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title" id="skills-title">Skills</h2>
+        <p class="section__intro">Meine Selbsteinschätzung von 0 bis 100, eingefärbt nach den Bereichen Business, Technik und Methoden.</p>
+        <figure class="chart">
+          <div class="chart__canvas" data-skill-chart></div>
+          <figcaption class="visually-hidden">Balkendiagramm der Skills mit Einschätzung von 0 bis 100</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -202,6 +215,7 @@
   </div>
 
   <!-- Third-Party-Bibliotheken -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
   <!-- Eigene Logik als ES-Module -->
   <script src="js/main.js" type="module"></script>

@@ -5,6 +5,7 @@ import { initHeroNetwork } from './modules/hero-network.js';
 import { initCommandPalette } from './modules/command-palette.js';
 import { initMasterRecord } from './modules/master-record.js';
 import { initExperience } from './modules/experience.js';
+import { initSkills } from './modules/skills-chart.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -18,7 +19,7 @@ initCommandPalette();
 initMasterRecord();
 
 // Datengetriebene Bereiche laden parallel; ein Fehler bremst die anderen nicht aus.
-Promise.allSettled([initExperience()]);
+Promise.allSettled([initExperience(), initSkills()]);
 
 // Schriften abwarten, damit das Canvas die Begriffe in der richtigen Schrift zeichnet
 document.fonts.ready.then(initHeroNetwork);

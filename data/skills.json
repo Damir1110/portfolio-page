@@ -1,0 +1,17 @@
+[
+  { "name": "SAP PM, Ariba & Fiori", "category": "Business", "level": 80 },
+  { "name": "Stammdatenmanagement", "category": "Business", "level": 85 },
+  { "name": "1st-Level-Support (ITIL 4)", "category": "Business", "level": 80 },
+  { "name": "Prozesse (BPMN 2.0, EPK)", "category": "Business", "level": 70 },
+  { "name": "Requirements Engineering", "category": "Business", "level": 70 },
+  { "name": "Software-Testing", "category": "Technik", "level": 75 },
+  { "name": "SQL & Datenanalyse", "category": "Technik", "level": 60 },
+  { "name": "Python & R", "category": "Technik", "level": 55 },
+  { "name": "HTML, CSS & JavaScript", "category": "Technik", "level": 60 },
+  { "name": "Git & GitHub", "category": "Technik", "level": 60 },
+  { "name": "Figma & Prototyping", "category": "Technik", "level": 65 },
+  { "name": "Scrum & Agilität", "category": "Methoden", "level": 70 },
+  { "name": "HERMES & IPMA", "category": "Methoden", "level": 70 },
+  { "name": "Change Management", "category": "Methoden", "level": 65 },
+  { "name": "Earned Value", "category": "Methoden", "level": 65 }
+]
