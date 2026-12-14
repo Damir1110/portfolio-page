@@ -1392,3 +1392,30 @@
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* Scroll-getriebene Animationen (nur wo der Browser es kann) ------------ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Titel werden beim Hereinscrollen kräftiger – wie der Name im Hero */
+    .section__title,
+    .contact__title {
+      animation: weight-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+}
+
+@keyframes weight-in {
+  from {
+    font-variation-settings: "wght" 250, "wdth" 100, "opsz" 72;
+    letter-spacing: 0;
+    opacity: 0.35;
+  }
+
+  to {
+    font-variation-settings: "wght" 700, "wdth" 96, "opsz" 72;
+    letter-spacing: -0.02em;
+    opacity: 1;
+  }
+}
