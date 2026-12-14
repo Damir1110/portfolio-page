@@ -41,6 +41,9 @@
           <li><a class="nav__link" href="#about">Über mich</a></li>
         </ul>
         <div class="nav__tools">
+          <button class="kbd-button" type="button" data-palette-open aria-haspopup="dialog">
+            <span>Suchen</span>
+          </button>
           <button class="theme-toggle" type="button" aria-label="Dunkles Farbschema einschalten" data-theme-toggle>
             <span class="theme-toggle__dot" aria-hidden="true"></span>
           </button>
@@ -155,6 +158,17 @@
     </div>
   </footer>
 
+
+  <!-- Befehlsmenü -->
+  <div class="palette" data-palette hidden>
+    <div class="palette__backdrop" data-palette-close></div>
+    <div class="palette__dialog" role="dialog" aria-modal="true" aria-label="Befehlsmenü">
+      <label class="visually-hidden" for="palette-input">Befehl oder Bereich suchen</label>
+      <input class="palette__input" id="palette-input" type="text" placeholder="Wohin willst du? Zum Beispiel «Über mich»" autocomplete="off"
+             role="combobox" aria-expanded="true" aria-controls="palette-list" data-palette-input>
+      <ul class="palette__list" id="palette-list" role="listbox" data-palette-list></ul>
+    </div>
+  </div>
 
   <!-- Eigene Logik als ES-Module -->
   <script src="js/main.js" type="module"></script>
