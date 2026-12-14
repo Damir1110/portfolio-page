@@ -13,6 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 
+  <!-- Third-Party: Leaflet (Karte) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+
   <!-- Eigene Stylesheets, nach Verantwortung getrennt -->
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -166,7 +169,13 @@
           <button class="chip" type="button" data-filter="work" aria-pressed="false">Beruf</button>
           <button class="chip" type="button" data-filter="education" aria-pressed="false">Ausbildung</button>
         </div>
-        <ol class="timeline" data-timeline aria-live="polite"></ol>
+        <div class="experience">
+          <ol class="timeline" data-timeline aria-live="polite"></ol>
+          <div class="map-wrapper">
+            <div class="map" id="map" role="region" aria-label="Karte der Stationen"></div>
+            <p class="map__hint">Wähle eine Station im Werdegang, um sie auf der Karte zu sehen.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -192,6 +201,8 @@
     </div>
   </div>
 
+  <!-- Third-Party-Bibliotheken -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
   <!-- Eigene Logik als ES-Module -->
   <script src="js/main.js" type="module"></script>
 </body>
