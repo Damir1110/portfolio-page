@@ -1,0 +1,159 @@
+// Darstellung der GitHub-Daten: Profil und Repo-Karten mit Pagination und Sortierung.
+import { getProfile, getReposPage, RateLimitError } from './github-api.js';
+import { clearCache } from './cache.js';
+import { el, formatDate } from '../utils.js';
+import { CONFIG } from '../config.js';
+
+const LANGUAGE_COLORS = {
+  JavaScript: '#f1e05a', HTML: '#e34c26', CSS: '#563d7c', Python: '#3572A5',
+  TypeScript: '#3178c6', Java: '#b07219', 'Jupyter Notebook': '#DA5B0B', Shell: '#89e051'
+};
+const fallbackColor = () => '#8b98a8';
+const languageColor = (name) => LANGUAGE_COLORS[name] ?? fallbackColor();
+
+const state = { page: 1, repos: [], sort: 'updated', loading: false };
+let dom = {};
+
+export function initGithub() {
+  dom = {
+    profile: document.querySelector('[data-gh-profile]'),
+    list: document.querySelector('[data-gh-list]'),
+    status: document.querySelector('[data-gh-status]'),
+    more: document.querySelector('[data-gh-more]'),
+    sort: document.querySelector('[data-gh-sort]'),
+    refresh: document.querySelector('[data-gh-refresh]')
+  };
+  if (!dom.list) return;
+
+  if (CONFIG.githubUser.startsWith('DEIN-')) {
+    setStatus('Bitte in js/config.js deinen GitHub-Benutzernamen eintragen.', true);
+    return;
+  }
+
+  dom.more.addEventListener('click', loadNextPage);
+  dom.sort.addEventListener('change', () => {
+    state.sort = dom.sort.value;
+    renderRepos();
+  });
+  dom.refresh.addEventListener('click', reloadAll);
+
+  loadProfile();
+  loadNextPage();
+}
+
+function reloadAll() {
+  clearCache();
+  Object.assign(state, { page: 1, repos: [] });
+  dom.list.replaceChildren();
+  loadProfile();
+  loadNextPage();
+}
+
+async function loadProfile() {
+  try {
+    const profile = await getProfile(CONFIG.githubUser);
+    dom.profile.replaceChildren(
+      el('img', { className: 'gh-profile__avatar', attrs: { src: profile.avatar_url, alt: `Avatar von ${profile.login}`, width: 72, height: 72, loading: 'lazy' } }),
+      el('div', {}, [
+        el('h3', { text: profile.name || profile.login }),
+        el('a', { text: `@${profile.login}`, attrs: { href: profile.html_url, target: '_blank', rel: 'noopener' } })
+      ]),
+      el('div', { className: 'gh-profile__stats' }, [
+        statItem(profile.public_repos, 'Repos'),
+        statItem(profile.followers, 'Follower'),
+        statItem(new Date(profile.created_at).getFullYear(), 'Beitritt')
+      ])
+    );
+  } catch (error) {
+    handleError(error);
+  }
+}
+
+function statItem(value, label) {
+  return el('div', { className: 'gh-profile__stat' }, [el('strong', { text: String(value) }), el('span', { text: label })]);
+}
+
+async function loadNextPage() {
+  if (state.loading) return;
+  state.loading = true;
+  dom.more.disabled = true;
+  showSkeletons(3);
+  setStatus('Lade Repositories …');
+
+  try {
+    const { repos, hasMore } = await getReposPage(CONFIG.githubUser, state.page, CONFIG.reposPerPage);
+    state.repos.push(...repos);
+    state.page += 1;
+    dom.more.classList.toggle('is-hidden', !hasMore);
+    setStatus(`${state.repos.length} Repositories geladen.`);
+    renderRepos();
+  } catch (error) {
+    handleError(error);
+  } finally {
+    state.loading = false;
+    dom.more.disabled = false;
+    removeSkeletons();
+  }
+}
+
+function sortedRepos() {
+  const sorters = {
+    updated: (a, b) => new Date(b.updated) - new Date(a.updated),
+    stars: (a, b) => b.stars - a.stars,
+    name: (a, b) => a.name.localeCompare(b.name, 'de')
+  };
+  return [...state.repos].sort(sorters[state.sort]);
+}
+
+function renderRepos() {
+  dom.list.replaceChildren(...sortedRepos().map(repoCard));
+}
+
+function repoCard(repo) {
+  const total = Object.values(repo.languages).reduce((sum, n) => sum + n, 0);
+  const bar = el('div', { className: 'lang-bar', attrs: { role: 'img', 'aria-label': `Sprachen: ${Object.keys(repo.languages).join(', ') || 'keine'}` } },
+    Object.entries(repo.languages).map(([lang, bytes]) => {
+      const part = el('span', { className: 'lang-bar__part', attrs: { title: `${lang} ${Math.round((bytes / total) * 100)} %` } });
+      part.style.setProperty('width', `${(bytes / total) * 100}%`);
+      part.style.setProperty('background', languageColor(lang));
+      return part;
+    })
+  );
+
+  return el('article', { className: 'card' }, [
+    el('h3', { className: 'card__title' }, [
+      el('a', { text: repo.name, attrs: { href: repo.url, target: '_blank', rel: 'noopener' } })
+    ]),
+    el('p', { className: 'card__text', text: repo.description || 'Keine Beschreibung vorhanden.' }),
+    total > 0 ? bar : null,
+    el('div', { className: 'card__footer' }, [
+      el('span', { text: `★ ${repo.stars}` }),
+      el('span', { text: `Aktualisiert ${formatDate(repo.updated)}` })
+    ])
+  ]);
+}
+
+function showSkeletons(count) {
+  for (let i = 0; i < count; i += 1) {
+    dom.list.append(el('div', { className: 'card card--skeleton', attrs: { 'aria-hidden': 'true' } }));
+  }
+}
+
+function removeSkeletons() {
+  dom.list.querySelectorAll('.card--skeleton').forEach((node) => node.remove());
+}
+
+function setStatus(message, isError = false) {
+  dom.status.textContent = message;
+  dom.status.classList.toggle('status--error', isError);
+}
+
+function handleError(error) {
+  if (error instanceof RateLimitError) {
+    const time = error.resetAt.toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' });
+    setStatus(`GitHub-Limit erreicht. Ab ${time} Uhr geht es wieder.`, true);
+  } else {
+    setStatus('GitHub-Daten konnten nicht geladen werden. Prüfe deine Verbindung und klicke auf «Neu laden».', true);
+    console.error(error);
+  }
+}

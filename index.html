@@ -45,6 +45,7 @@
           <li><a class="nav__link" href="#experience">Werdegang</a></li>
           <li><a class="nav__link" href="#skills">Skills</a></li>
           <li><a class="nav__link" href="#projects">Projekte</a></li>
+          <li><a class="nav__link" href="#github">GitHub</a></li>
         </ul>
         <div class="nav__tools">
           <button class="kbd-button" type="button" data-palette-open aria-haspopup="dialog">
@@ -207,6 +208,36 @@
         </div>
         <ul class="project-list" data-project-list aria-live="polite"></ul>
         <p class="empty-state is-hidden" data-project-empty>Kein Projekt passt zu deiner Suche. Versuch einen anderen Begriff oder wähle «Alle».</p>
+      </div>
+    </section>
+
+    <!-- GITHUB (API) -->
+    <section class="section" id="github" aria-labelledby="github-title">
+      <div class="container">
+        <h2 class="section__title" id="github-title">Live von GitHub</h2>
+        <p class="section__intro">
+          Diese Daten kommen direkt aus der GitHub REST API: Repositories und ihre Sprachen
+          werden kombiniert, seitenweise nachgeladen und eine Stunde im Browser zwischengespeichert.
+        </p>
+
+        <div class="gh-profile" data-gh-profile></div>
+
+        <div class="gh-repos">
+          <div class="toolbar">
+            <label class="select">
+              <span class="select__label">Sortieren nach</span>
+              <select class="select__input" data-gh-sort>
+                <option value="updated">Zuletzt aktualisiert</option>
+                <option value="stars">Sterne</option>
+                <option value="name">Name</option>
+              </select>
+            </label>
+            <button class="btn btn--small btn--ghost" type="button" data-gh-refresh>Neu laden</button>
+          </div>
+          <div class="card-grid" data-gh-list aria-live="polite"></div>
+          <p class="status" data-gh-status role="status"></p>
+          <button class="btn btn--primary btn--center is-hidden" type="button" data-gh-more>Weitere Repositories laden</button>
+        </div>
       </div>
     </section>
   </main>
