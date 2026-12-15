@@ -1,0 +1,191 @@
+[
+  {
+    "title": "Coach oder Code?",
+    "year": "2026/27",
+    "context": "Bachelorarbeit, BFH",
+    "description": "Wie gut ersetzt KI-gestütztes Training einen Personal Trainer? Die Arbeit vergleicht beide Ansätze bei Motivation, Qualität der Trainingspläne und Kosten.",
+    "tags": [
+      "KI",
+      "Forschung"
+    ]
+  },
+  {
+    "title": "FlatFlow",
+    "year": "2026",
+    "context": "UX-Projekt, BFH",
+    "description": "App für WGs und Paare: Haushaltsaufgaben fair verteilen, gemeinsame Ausgaben und Einkäufe festhalten und in der Statistik sehen, wer wie viel beiträgt. Grundlage waren Interviews, Expert Reviews und Usability-Tests; daraus entstand ein klickbarer Hi-Fi-Prototyp in Figma.",
+    "tags": [
+      "UX",
+      "Figma"
+    ],
+    "image": "assets/projects/flatflow.webp",
+    "imageAlt": "Drei Handy-Screens der App FlatFlow: leere Wochenansicht, Wochenansicht mit Aufgaben und eine überfällige Aufgabe in Rot",
+    "prototype": "https://www.figma.com/proto/5OYwNW1CYTHgRFIjp3EuPP/FlatFlow?node-id=112-20202&p=f&t=wCSTjvpGLtTVyFoa-1&scaling=min-zoom&content-scaling=fixed&page-id=108%3A3292&starting-point-node-id=112%3A20202",
+    "links": [
+      {
+        "label": "Repo auf GitHub",
+        "url": "https://github.com/Damir1110/flatflow"
+      }
+    ]
+  },
+  {
+    "title": "Cinémoon",
+    "year": "2026",
+    "context": "Gruppenprojekt EUID, BFH",
+    "description": "Website für ein Open-Air-Kino in Bern mit drei Erlebnissen: Date Night, Friends Night und Family Night. Jedes führt durch einen Buchungsablauf in fünf Schritten von Datum und Sitzplatz über Extras bis zur Bestätigung, gestaltet mit einem eigenen Design System.",
+    "tags": [
+      "UX",
+      "Figma"
+    ],
+    "image": "assets/projects/cinemoon.webp",
+    "imageAlt": "Startseite von Cinémoon: Open-Air-Kino bei Nacht mit dem Titel «Your Night. Your Vibe. Your Movie.»",
+    "prototype": "https://www.figma.com/proto/4Obuqc1I3wP1vedEuJYPbK/EUID-%E2%80%93%C2%A0Template-HS2026--Kopie-?node-id=8374-113&p=f&t=VsrrNXnnQS0sr7bW-1&scaling=min-zoom&content-scaling=fixed&page-id=4203%3A9&starting-point-node-id=8374%3A113&show-proto-sidebar=1",
+    "links": [
+      {
+        "label": "Repo auf GitHub",
+        "url": "https://github.com/Damir1110/cinemoon"
+      }
+    ]
+  },
+  {
+    "title": "SwissDrive",
+    "year": "2026",
+    "context": "Entrepreneurship, Abschlusspitch mit Dominik",
+    "description": "Eine fertig eingerichtete Nextcloud für Schweizer KMU: 1 TB für 13 CHF im Monat, Server in der Schweiz, Preis nach Speicher statt pro Benutzer. Wir haben die drei riskantesten Annahmen getestet: 58 % kennen Nextcloud nicht, 37 % reagieren auf das Datenschutz-Argument und 64 % nennen die Setupkosten als grösstes Hindernis. Dazu kommen Unit Economics mit 54 % Marge und ein Break-even im Jahr 2028.",
+    "tags": [
+      "Innovation",
+      "Cloud"
+    ],
+    "image": "assets/projects/swissdrive.webp",
+    "imageAlt": "Titelfolie des SwissDrive-Pitches: «Deine Daten. Deine Kontrolle. Deine Schweiz.»",
+    "links": [
+      {
+        "label": "Pitch ansehen (PDF)",
+        "url": "assets/projects/swissdrive-pitch.pdf"
+      },
+      {
+        "label": "Repo auf GitHub",
+        "url": "https://github.com/Damir1110/swissdrive"
+      }
+    ]
+  },
+  {
+    "title": "Aareblatt",
+    "year": "2026",
+    "context": "Modul «Glaubhaft fälschen für alle», BFH",
+    "description": "Eine vierseitige Tageszeitung, gestaltet mit KI-Werkzeugen. Drei der sechs Meldungen sind echt recherchiert, drei sind gefälscht, jede mit einer anderen Technik. Die Übung zeigt, wie glaubwürdig Fälschungen im Layout einer seriösen Zeitung wirken.",
+    "tags": [
+      "KI",
+      "Medien"
+    ],
+    "image": "assets/projects/aareblatt.webp",
+    "imageAlt": "Titelseite der Übungszeitung Aareblatt mit rotem Hinweisbalken «Fiktive Übungsausgabe – enthält erfundene Artikel»",
+    "quiz": {
+      "title": "Echt oder erfunden?",
+      "intro": "Sechs Schlagzeilen aus dem Aareblatt. Tippe bei jeder auf deine Vermutung.",
+      "items": [
+        {
+          "headline": "KI-Agenten brechen in Schweizer Systeme ein",
+          "section": "Schweiz",
+          "fake": false
+        },
+        {
+          "headline": "Parkhaus-Preise per Algorithmus: bis 14 Franken pro Stunde",
+          "section": "Bern",
+          "fake": true,
+          "technique": "Emotionaler Aufreger",
+          "explanation": "Die Meldung zielt auf Ärger statt auf Fakten: Familien, Handwerker und ältere Menschen sind die Leidtragenden, die Firma bleibt stumm. Ein Detail verrät sie trotzdem: Das «interne Papier» ist auf den 31. November datiert."
+        },
+        {
+          "headline": "510 Tonnen auf Rädern: Ein Haus zieht durchs Breitenrain",
+          "section": "Kurioses",
+          "fake": false
+        },
+        {
+          "headline": "Störche bleiben erstmals den ganzen Winter in Bern",
+          "section": "Region",
+          "fake": true,
+          "technique": "Körnchen Wahrheit",
+          "explanation": "Ein plausibler Kern wird mit erfundenen Details wie Zahlen, Zitaten und Zuständigen ausgeschmückt. Weil das Thema glaubwürdig klingt, prüft kaum jemand nach."
+        },
+        {
+          "headline": "Jeder Haushalt hortet im Schnitt 13 Ladekabel",
+          "section": "Konsum",
+          "fake": true,
+          "technique": "Komplett erfunden",
+          "explanation": "Studie, Forschungsstelle und Studienleiter gibt es nicht. Präzise Zahlen wie 13,4 Kabel und 2148 Haushalte sollen Seriosität vortäuschen."
+        },
+        {
+          "headline": "Bei den Bonobos jagen vor allem die Weibchen",
+          "section": "Wissen",
+          "fake": false
+        }
+      ]
+    }
+  },
+  {
+    "title": "Lernvideo New Work",
+    "year": "2026",
+    "context": "Modul HR-Prozessmanagement und New Work, BFH",
+    "description": "Ein 8,5-minütiges Lernvideo zu New Work: Bedeutsamkeit, Selbstbestimmung und Kompetenzentwicklung, transformationale Führung, die Risiken von Shared Leadership und ein Praxisbeispiel, das klassische und agile Produktentwicklung vergleicht.",
+    "tags": [
+      "HR",
+      "New Work"
+    ],
+    "video": {
+      "src": "assets/projects/lernvideo.mp4",
+      "poster": "assets/projects/lernvideo-poster.webp"
+    },
+    "links": [
+      {
+        "label": "Repo auf GitHub",
+        "url": "https://github.com/Damir1110/lernvideo-new-work"
+      }
+    ]
+  },
+  {
+    "title": "Cloud vs. On-Premise Energy Report",
+    "year": "2026",
+    "context": "Gruppenarbeit, Englisch",
+    "description": "Wie viel Energie sparen Unternehmen, wenn sie in die Cloud wechseln? Mit eigenen Berechnungen für zwei Schweizer IT-Firmen.",
+    "tags": [
+      "Cloud",
+      "Nachhaltigkeit"
+    ]
+  },
+  {
+    "title": "OWASP Juice Shop",
+    "year": "2026",
+    "context": "Security-Modul",
+    "description": "Security-Challenges auf einer eigenen Instanz des Juice Shop, gelöst mit der Browser-Konsole und Burp Suite.",
+    "tags": [
+      "Security",
+      "Web"
+    ]
+  },
+  {
+    "title": "KI im HR",
+    "year": "2026",
+    "context": "Gruppenarbeit",
+    "description": "Ist-Analyse eines Fallbeispiels und ein Konzept für eine E-Learning- und Onboarding-Plattform.",
+    "tags": [
+      "KI",
+      "HR"
+    ]
+  },
+  {
+    "title": "Diese Portfolioseite",
+    "year": "2026",
+    "context": "Einzelarbeit Web Engineering",
+    "description": "HTML, CSS und Vanilla JavaScript mit der GitHub REST API, D3.js, Leaflet, Canvas, Caching und Formularvalidierung.",
+    "tags": [
+      "Web"
+    ],
+    "links": [
+      {
+        "label": "Code auf GitHub",
+        "url": "https://github.com/Damir1110/portfolio-page"
+      }
+    ]
+  }
+]

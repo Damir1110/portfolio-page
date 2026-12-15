@@ -6,6 +6,7 @@ import { initCommandPalette } from './modules/command-palette.js';
 import { initMasterRecord } from './modules/master-record.js';
 import { initExperience } from './modules/experience.js';
 import { initSkills } from './modules/skills-chart.js';
+import { initProjects } from './modules/projects.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -19,7 +20,7 @@ initCommandPalette();
 initMasterRecord();
 
 // Datengetriebene Bereiche laden parallel; ein Fehler bremst die anderen nicht aus.
-Promise.allSettled([initExperience(), initSkills()]);
+Promise.allSettled([initExperience(), initSkills(), initProjects()]);
 
 // Schriften abwarten, damit das Canvas die Begriffe in der richtigen Schrift zeichnet
 document.fonts.ready.then(initHeroNetwork);

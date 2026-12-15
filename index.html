@@ -44,6 +44,7 @@
           <li><a class="nav__link" href="#about">Über mich</a></li>
           <li><a class="nav__link" href="#experience">Werdegang</a></li>
           <li><a class="nav__link" href="#skills">Skills</a></li>
+          <li><a class="nav__link" href="#projects">Projekte</a></li>
         </ul>
         <div class="nav__tools">
           <button class="kbd-button" type="button" data-palette-open aria-haspopup="dialog">
@@ -73,7 +74,7 @@
           getestete Systeme und Projekte, die im Alltag funktionieren.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#about">Mehr über mich</a>
+          <a class="btn btn--primary" href="#projects">Projekte ansehen</a>
         </div>
         <p class="hero__hint">
           <span class="hero__hint-pointer">Fahr mit der Maus über das Netz, um Fachbereich und IT zu verbinden.</span>
@@ -190,6 +191,22 @@
           <div class="chart__canvas" data-skill-chart></div>
           <figcaption class="visually-hidden">Balkendiagramm der Skills mit Einschätzung von 0 bis 100</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- PROJEKTE -->
+    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title" id="projects-title">Projekte</h2>
+        <div class="toolbar">
+          <label class="search">
+            <span class="visually-hidden">Projekte durchsuchen</span>
+            <input class="search__input" type="search" placeholder="Projekte durchsuchen" data-project-search>
+          </label>
+          <div class="filter-bar" role="group" aria-label="Projekte nach Thema filtern" data-project-filter></div>
+        </div>
+        <ul class="project-list" data-project-list aria-live="polite"></ul>
+        <p class="empty-state is-hidden" data-project-empty>Kein Projekt passt zu deiner Suche. Versuch einen anderen Begriff oder wähle «Alle».</p>
       </div>
     </section>
   </main>
