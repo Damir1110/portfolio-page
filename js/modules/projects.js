@@ -1,6 +1,6 @@
 // Projekte: Daten aus JSON, kombinierbar nach Tag filtern und durchsuchen.
 // Aufgeklappte Projekte zeigen Bild, Video und Links.
-import { el, loadJson, renderChips, debounce } from '../utils.js';
+import { el, loadJson, renderChips, debounce, prefersReducedMotion } from '../utils.js';
 
 const state = { projects: [], tag: 'all', query: '' };
 let dom = {};
@@ -33,6 +33,7 @@ export async function initProjects() {
   }, 200));
 
   dom.list.addEventListener('click', onListClick);
+  initHoverPreview();
   render();
 }
 
@@ -76,7 +77,8 @@ function projectItem(project, index) {
     ])
   ]);
 
-  return el('li', { className: 'project' }, [toggle, body]);
+  const preview = project.image || project.video?.poster;
+  return el('li', { className: 'project', dataset: preview ? { preview } : {} }, [toggle, body]);
 }
 
 function mediaFor(project) {
@@ -142,4 +144,52 @@ function mountVideo(item) {
     }
   });
   holder.replaceChildren(video);
+}
+
+/* Vorschaubild folgt dem Mauszeiger (nur Geräte mit Maus) ------------------- */
+function initHoverPreview() {
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!canHover || prefersReducedMotion()) return;
+
+  const img = el('img', { attrs: { alt: '', decoding: 'async' } });
+  const preview = el('div', { className: 'project-preview', attrs: { 'aria-hidden': 'true' } }, [img]);
+  document.body.append(preview);
+
+  const target = { x: 0, y: 0 };
+  const current = { x: 0, y: 0 };
+  let active = null;
+  let frame = null;
+
+  // Weiches Nachziehen (lineare Interpolation), Neigung je nach Tempo
+  const animate = () => {
+    const dx = target.x - current.x;
+    current.x += dx * 0.18;
+    current.y += (target.y - current.y) * 0.18;
+    preview.style.setProperty('--x', `${current.x}px`);
+    preview.style.setProperty('--y', `${current.y}px`);
+    preview.style.setProperty('--r', `${Math.max(-8, Math.min(8, dx * 0.08))}deg`);
+    frame = active ? requestAnimationFrame(animate) : null;
+  };
+
+  dom.list.addEventListener('pointermove', (event) => {
+    const item = event.target.closest('.project');
+    const show = item && item.dataset.preview && !item.classList.contains('is-open') && event.target.closest('.project__toggle');
+    target.x = event.clientX + 24;
+    target.y = event.clientY - 110;
+    if (!show) { hide(); return; }
+    if (active !== item) {
+      if (!active) { current.x = target.x; current.y = target.y; }
+      active = item;
+      img.src = item.dataset.preview;
+      preview.classList.add('is-visible');
+    }
+    if (!frame) frame = requestAnimationFrame(animate);
+  });
+  dom.list.addEventListener('pointerleave', hide);
+  dom.list.addEventListener('click', hide);
+
+  function hide() {
+    active = null;
+    preview.classList.remove('is-visible');
+  }
 }

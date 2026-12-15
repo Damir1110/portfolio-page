@@ -1412,6 +1412,35 @@
   font-weight: 700;
 }
 
+/* Projektvorschau am Mauszeiger (nur mit Maus) --------------------------- */
+.project-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 320px;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: 0 24px 60px rgb(14 26 46 / 30%);
+  opacity: 0;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) rotate(var(--r, 0deg)) scale(0.9);
+  transition: opacity 200ms ease, scale 200ms ease;
+}
+
+.project-preview.is-visible {
+  opacity: 1;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) rotate(var(--r, 0deg)) scale(1);
+}
+
+.project-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
 /* Farbschema-Wechsel als Kreis (View Transitions API) ------------------- */
 ::view-transition-old(root),
 ::view-transition-new(root) {
