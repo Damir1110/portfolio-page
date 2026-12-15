@@ -1,4 +1,4 @@
-// Darstellung der GitHub-Daten: Profil, Repo-Karten mit Pagination, Token-Login und Kontingent.
+// Darstellung der GitHub-Daten: Profil, Repo-Karten mit Pagination und D3-Donut.
 import {
   getProfile, getReposPage, RateLimitError, AuthError,
   getToken, verifyToken, clearToken, refreshRateLimit
@@ -25,6 +25,8 @@ export function initGithub() {
     more: document.querySelector('[data-gh-more]'),
     sort: document.querySelector('[data-gh-sort]'),
     refresh: document.querySelector('[data-gh-refresh]'),
+    chart: document.querySelector('[data-gh-languages]'),
+    legend: document.querySelector('[data-gh-legend]'),
     quota: document.querySelector('[data-gh-quota]'),
     quotaText: document.querySelector('[data-gh-quota-text]'),
     authForm: document.querySelector('[data-gh-auth-form]'),
@@ -163,6 +165,7 @@ async function loadNextPage() {
     dom.more.classList.toggle('is-hidden', !hasMore);
     setStatus(`${state.repos.length} Repositories geladen.`);
     renderRepos();
+    renderLanguageChart();
   } catch (error) {
     handleError(error);
   } finally {
@@ -207,6 +210,63 @@ function repoCard(repo) {
       el('span', { text: `Aktualisiert ${formatDate(repo.updated)}` })
     ])
   ]);
+}
+
+/** Aggregiert die Sprachbytes aller geladenen Repos und zeichnet einen D3-Donut. */
+function renderLanguageChart() {
+  if (!window.d3 || !dom.chart) return;
+  const d3 = window.d3;
+
+  const totals = d3.rollups(
+    state.repos.flatMap((repo) => Object.entries(repo.languages)),
+    (entries) => d3.sum(entries, ([, bytes]) => bytes),
+    ([lang]) => lang
+  ).sort((a, b) => b[1] - a[1]);
+
+  dom.chart.replaceChildren();
+  dom.legend.replaceChildren();
+  if (totals.length === 0) {
+    dom.chart.append(el('p', { className: 'status', text: 'Die bisher geladenen Repositories enthalten noch keinen Code.' }));
+    return;
+  }
+
+  const size = 240;
+  const radius = size / 2;
+  const sum = d3.sum(totals, ([, v]) => v);
+
+  const svg = d3.select(dom.chart).append('svg')
+    .attr('viewBox', `0 0 ${size} ${size}`)
+    .attr('role', 'img')
+    .attr('aria-label', 'Verteilung der Programmiersprachen');
+
+  const group = svg.append('g').attr('transform', `translate(${radius},${radius})`);
+  const pie = d3.pie().value(([, v]) => v).sort(null);
+  const arc = d3.arc().innerRadius(radius * 0.58).outerRadius(radius - 4);
+
+  group.selectAll('path')
+    .data(pie(totals))
+    .join('path')
+    .attr('fill', (d) => languageColor(d.data[0]))
+    .attr('stroke', 'var(--color-surface)')
+    .attr('stroke-width', 2)
+    .transition()
+    .duration(700)
+    .attrTween('d', (d) => {
+      const interpolate = d3.interpolate({ startAngle: d.startAngle, endAngle: d.startAngle }, d);
+      return (t) => arc(interpolate(t));
+    });
+
+  group.append('text')
+    .attr('class', 'chart__label')
+    .attr('text-anchor', 'middle')
+    .attr('dy', '0.35em')
+    .text(`${totals.length} Sprachen`);
+
+  dom.legend.replaceChildren(...totals.slice(0, 8).map(([lang, bytes]) => {
+    const swatch = el('span', { className: 'legend__swatch' });
+    swatch.style.setProperty('background', languageColor(lang));
+    return el('li', { className: 'legend__item' }, [swatch, el('span', { text: `${lang} – ${((bytes / sum) * 100).toFixed(1)} %` })]);
+  }));
 }
 
 function showSkeletons(count) {

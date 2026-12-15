@@ -255,21 +255,28 @@
           </p>
         </div>
 
-        <div class="gh-repos">
-          <div class="toolbar">
-            <label class="select">
-              <span class="select__label">Sortieren nach</span>
-              <select class="select__input" data-gh-sort>
-                <option value="updated">Zuletzt aktualisiert</option>
-                <option value="stars">Sterne</option>
-                <option value="name">Name</option>
-              </select>
-            </label>
-            <button class="btn btn--small btn--ghost" type="button" data-gh-refresh>Neu laden</button>
+        <div class="gh-layout">
+          <div class="gh-repos">
+            <div class="toolbar">
+              <label class="select">
+                <span class="select__label">Sortieren nach</span>
+                <select class="select__input" data-gh-sort>
+                  <option value="updated">Zuletzt aktualisiert</option>
+                  <option value="stars">Sterne</option>
+                  <option value="name">Name</option>
+                </select>
+              </label>
+              <button class="btn btn--small btn--ghost" type="button" data-gh-refresh>Neu laden</button>
+            </div>
+            <div class="card-grid" data-gh-list aria-live="polite"></div>
+            <p class="status" data-gh-status role="status"></p>
+            <button class="btn btn--primary btn--center is-hidden" type="button" data-gh-more>Weitere Repositories laden</button>
           </div>
-          <div class="card-grid" data-gh-list aria-live="polite"></div>
-          <p class="status" data-gh-status role="status"></p>
-          <button class="btn btn--primary btn--center is-hidden" type="button" data-gh-more>Weitere Repositories laden</button>
+          <figure class="chart chart--donut">
+            <figcaption class="chart__title">Sprachen in meinen Repositories</figcaption>
+            <div class="chart__canvas" data-gh-languages></div>
+            <ul class="legend" data-gh-legend></ul>
+          </figure>
         </div>
       </div>
     </section>

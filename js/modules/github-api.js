@@ -106,7 +106,7 @@ export function getProfile(user) {
  * mit seinen Sprachstatistiken aus einem zweiten Endpoint.
  */
 export async function getReposPage(user, page, perPage) {
-  const url = `${API}/users/${encodeURIComponent(user)}/repos?sort=updated&per_page=${perPage}&page=${page}`;
+  const url = `${API}/users/${encodeURIComponent(user)}/repos?sort=pushed&per_page=${perPage}&page=${page}`;
   const rawRepos = await fetchJson(url);
   const repos = rawRepos.filter((repo) => !repo.fork);
 
