@@ -232,6 +232,16 @@
     </div>
   </div>
 
+  <!-- Figma-Prototyp (wird erst beim Öffnen geladen) -->
+  <dialog class="proto-dialog" data-proto-dialog aria-labelledby="proto-title">
+    <div class="proto-dialog__bar">
+      <h2 class="proto-dialog__title" id="proto-title" data-proto-title>Prototyp</h2>
+      <a class="proto-dialog__link" href="#" target="_blank" rel="noopener" data-proto-link>In Figma öffnen</a>
+      <button class="proto-dialog__close" type="button" data-proto-close aria-label="Prototyp schliessen">×</button>
+    </div>
+    <iframe class="proto-dialog__frame" data-proto-frame title="Figma-Prototyp" src="about:blank" allowfullscreen loading="lazy"></iframe>
+  </dialog>
+
   <!-- Third-Party-Bibliotheken -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>

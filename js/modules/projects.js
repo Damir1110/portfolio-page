@@ -1,5 +1,5 @@
 // Projekte: Daten aus JSON, kombinierbar nach Tag filtern und durchsuchen.
-// Aufgeklappte Projekte zeigen Bild, Video und Links.
+// Aufgeklappte Projekte zeigen Bild, Video, Links oder einen eingebetteten Figma-Prototyp.
 import { el, loadJson, renderChips, debounce, prefersReducedMotion } from '../utils.js';
 
 const state = { projects: [], tag: 'all', query: '' };
@@ -10,7 +10,11 @@ export async function initProjects() {
     list: document.querySelector('[data-project-list]'),
     empty: document.querySelector('[data-project-empty]'),
     search: document.querySelector('[data-project-search]'),
-    filter: document.querySelector('[data-project-filter]')
+    filter: document.querySelector('[data-project-filter]'),
+    dialog: document.querySelector('[data-proto-dialog]'),
+    frame: document.querySelector('[data-proto-frame]'),
+    dialogTitle: document.querySelector('[data-proto-title]'),
+    dialogLink: document.querySelector('[data-proto-link]')
   };
   if (!dom.list) return;
 
@@ -33,6 +37,7 @@ export async function initProjects() {
   }, 200));
 
   dom.list.addEventListener('click', onListClick);
+  initPrototypeDialog();
   initHoverPreview();
   render();
 }
@@ -99,6 +104,14 @@ function mediaFor(project) {
 function actionsFor(project) {
   const links = (project.links ?? []).filter((link) => link.url);
   const buttons = [];
+  if (project.prototype) {
+    buttons.push(el('button', {
+      className: 'btn btn--small btn--primary',
+      text: 'Prototyp ausprobieren',
+      attrs: { type: 'button' },
+      dataset: { prototype: project.prototype, prototypeTitle: project.title }
+    }));
+  }
   links.forEach((link) => {
     const isExternal = /^https?:/.test(link.url);
     buttons.push(el('a', {
@@ -112,6 +125,12 @@ function actionsFor(project) {
 
 /* Interaktion --------------------------------------------------------------- */
 function onListClick(event) {
+  const protoButton = event.target.closest('[data-prototype]');
+  if (protoButton) {
+    openPrototype(protoButton.dataset.prototype, protoButton.dataset.prototypeTitle);
+    return;
+  }
+
   const button = event.target.closest('.project__toggle');
   if (!button) return;
   const item = button.closest('.project');
@@ -192,4 +211,40 @@ function initHoverPreview() {
     active = null;
     preview.classList.remove('is-visible');
   }
+}
+
+/* Figma-Prototyp im Dialog --------------------------------------------------- */
+function initPrototypeDialog() {
+  if (!dom.dialog) return;
+  dom.dialog.querySelector('[data-proto-close]').addEventListener('click', () => dom.dialog.close());
+  // Klick auf den Hintergrund schliesst den Dialog
+  dom.dialog.addEventListener('click', (event) => { if (event.target === dom.dialog) dom.dialog.close(); });
+  // iframe leeren, damit der Prototyp nicht im Hintergrund weiterläuft
+  dom.dialog.addEventListener('close', () => { dom.frame.src = 'about:blank'; });
+}
+
+/** Wandelt einen geteilten Figma-Link in die Embed-Variante um. */
+export function toFigmaEmbed(url) {
+  try {
+    const parsed = new URL(url);
+    if (!parsed.hostname.endsWith('figma.com')) return null;
+    parsed.hostname = 'embed.figma.com';
+    parsed.searchParams.set('embed-host', 'portfolio');
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+function openPrototype(url, title) {
+  const embed = toFigmaEmbed(url);
+  if (!embed || !dom.dialog?.showModal) {
+    window.open(url, '_blank', 'noopener');
+    return;
+  }
+  dom.dialogTitle.textContent = `${title}: Prototyp`;
+  dom.dialogLink.href = url;
+  dom.frame.title = `Figma-Prototyp ${title}`;
+  dom.frame.src = embed;
+  dom.dialog.showModal();
 }
