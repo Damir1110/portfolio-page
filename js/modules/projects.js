@@ -78,7 +78,8 @@ function projectItem(project, index) {
         project.context ? el('p', { className: 'project__context', text: project.context }) : null,
         el('p', { className: 'project__text', text: project.description }),
         actionsFor(project)
-      ])
+      ]),
+      project.quiz ? quizFor(project.quiz) : null
     ])
   ]);
 
@@ -123,8 +124,101 @@ function actionsFor(project) {
   return buttons.length ? el('div', { className: 'project__actions' }, buttons) : null;
 }
 
+/* Quiz «Echt oder erfunden?» ------------------------------------------------- */
+function quizFor(quiz) {
+  const items = quiz.items.map((item, i) => el('li', { className: 'quiz__item', dataset: { index: i } }, [
+    el('p', { className: 'quiz__headline' }, [
+      el('span', { className: 'quiz__section', text: item.section }),
+      el('span', { text: item.headline })
+    ]),
+    el('div', { className: 'quiz__choices', attrs: { role: 'group', 'aria-label': `Deine Vermutung zu: ${item.headline}` } }, [
+      el('button', { className: 'quiz__choice', text: 'Echt', attrs: { type: 'button', 'aria-pressed': 'false' }, dataset: { guess: 'real' } }),
+      el('button', { className: 'quiz__choice', text: 'Erfunden', attrs: { type: 'button', 'aria-pressed': 'false' }, dataset: { guess: 'fake' } })
+    ]),
+    el('div', { className: 'quiz__result', attrs: { hidden: '' } })
+  ]));
+
+  const section = el('section', { className: 'quiz', attrs: { 'aria-label': quiz.title } }, [
+    el('h4', { className: 'quiz__title', text: quiz.title }),
+    el('p', { className: 'quiz__intro', text: quiz.intro }),
+    el('ol', { className: 'quiz__list' }, items),
+    el('div', { className: 'quiz__footer' }, [
+      el('p', { className: 'quiz__score', attrs: { 'aria-live': 'polite' } }),
+      el('button', { className: 'btn btn--small btn--ghost', text: 'Alle auflösen', attrs: { type: 'button' }, dataset: { quizReveal: '' } }),
+      el('button', { className: 'btn btn--small btn--ghost is-hidden', text: 'Nochmals spielen', attrs: { type: 'button' }, dataset: { quizReset: '' } })
+    ])
+  ]);
+  quizData.set(section, quiz);
+  return section;
+}
+
+const quizData = new WeakMap();
+
+function onQuizClick(event) {
+  const quizEl = event.target.closest('.quiz');
+  if (!quizEl) return false;
+  const quiz = quizData.get(quizEl);
+
+  const choice = event.target.closest('[data-guess]');
+  if (choice) {
+    const itemEl = choice.closest('.quiz__item');
+    if (!itemEl.classList.contains('is-answered')) answer(itemEl, quiz.items[itemEl.dataset.index], choice.dataset.guess);
+  } else if (event.target.closest('[data-quiz-reveal]')) {
+    quizEl.querySelectorAll('.quiz__item:not(.is-answered)').forEach((itemEl) => answer(itemEl, quiz.items[itemEl.dataset.index], null));
+  } else if (event.target.closest('[data-quiz-reset]')) {
+    const fresh = quizFor(quiz);
+    quizEl.replaceWith(fresh);
+    fresh.querySelector('[data-guess]').focus();
+    return true;
+  } else {
+    return true;
+  }
+  updateScore(quizEl, quiz);
+  return true;
+}
+
+function answer(itemEl, item, guess) {
+  const isFake = Boolean(item.fake);
+  const correct = guess === null ? null : (guess === 'fake') === isFake;
+  itemEl.classList.add('is-answered', isFake ? 'is-fake' : 'is-real');
+  if (correct !== null) itemEl.classList.add(correct ? 'is-correct' : 'is-wrong');
+  itemEl.dataset.correct = String(correct);
+
+  itemEl.querySelectorAll('[data-guess]').forEach((button) => {
+    button.disabled = true;
+    button.setAttribute('aria-pressed', String(button.dataset.guess === guess));
+  });
+
+  const verdict = correct === null ? '' : correct ? 'Richtig. ' : 'Daneben. ';
+  const result = itemEl.querySelector('.quiz__result');
+  const parts = [
+    el('p', { className: 'quiz__verdict', text: `${verdict}Diese Meldung ist ${isFake ? 'erfunden' : 'echt'}.` }),
+    isFake && item.technique ? el('p', { className: 'quiz__technique', text: `Technik: ${item.technique}` }) : null,
+    item.explanation ? el('p', { className: 'quiz__explanation', text: item.explanation }) : null
+  ];
+  result.replaceChildren(...parts.filter(Boolean));
+  result.hidden = false;
+}
+
+function updateScore(quizEl, quiz) {
+  const answered = [...quizEl.querySelectorAll('.quiz__item.is-answered')];
+  const guessed = answered.filter((i) => i.dataset.correct !== 'null');
+  const right = guessed.filter((i) => i.dataset.correct === 'true').length;
+  const done = answered.length === quiz.items.length;
+  quizEl.querySelector('.quiz__score').textContent = guessed.length
+    ? `${right} von ${guessed.length} richtig${done ? '. Drei der sechs Meldungen sind gefälscht.' : ''}`
+    : (done ? 'Drei der sechs Meldungen sind gefälscht.' : '');
+  quizEl.querySelector('[data-quiz-reveal]').classList.toggle('is-hidden', done);
+  quizEl.querySelector('[data-quiz-reset]').classList.toggle('is-hidden', !done);
+}
+
 /* Interaktion --------------------------------------------------------------- */
 function onListClick(event) {
+  if (event.target.closest('.quiz')) {
+    onQuizClick(event);
+    return;
+  }
+
   const protoButton = event.target.closest('[data-prototype]');
   if (protoButton) {
     openPrototype(protoButton.dataset.prototype, protoButton.dataset.prototypeTitle);
