@@ -222,6 +222,39 @@
 
         <div class="gh-profile" data-gh-profile></div>
 
+        <div class="gh-auth">
+          <div class="gh-auth__quota">
+            <span class="gh-auth__label" id="gh-quota-label">API-Kontingent</span>
+            <span class="quota" aria-hidden="true"><span class="quota__fill" data-gh-quota></span></span>
+            <span class="gh-auth__value" data-gh-quota-text aria-labelledby="gh-quota-label">wird geladen</span>
+          </div>
+
+          <details class="gh-auth__details" data-gh-auth-details>
+            <summary class="gh-auth__summary">Mit eigenem GitHub-Token mehr Anfragen erlauben</summary>
+            <p class="gh-auth__text">
+              Ohne Anmeldung erlaubt GitHub 60 Anfragen pro Stunde und Besucher. Mit einem
+              Personal Access Token sind es 5000. Ein Token ohne Berechtigungen genügt, da nur
+              öffentliche Daten gelesen werden. Es bleibt nur in diesem Tab gespeichert und wird
+              ausschliesslich an api.github.com gesendet.
+            </p>
+            <form class="gh-auth__form" novalidate data-gh-auth-form>
+              <label class="form__label" for="gh-token">Personal Access Token</label>
+              <div class="gh-auth__row">
+                <input class="gh-auth__input" id="gh-token" name="token" type="password" autocomplete="off" spellcheck="false"
+                       placeholder="github_pat_… oder ghp_…" required aria-describedby="gh-token-error">
+                <button class="btn btn--small btn--primary" type="submit">Verbinden</button>
+              </div>
+              <p class="gh-auth__error" id="gh-token-error" aria-live="polite" data-gh-auth-error></p>
+            </form>
+          </details>
+
+          <p class="gh-auth__connected is-hidden" data-gh-auth-connected>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-gh-auth-user></span>
+            <button class="btn btn--small btn--ghost" type="button" data-gh-auth-logout>Trennen</button>
+          </p>
+        </div>
+
         <div class="gh-repos">
           <div class="toolbar">
             <label class="select">

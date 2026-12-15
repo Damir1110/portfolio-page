@@ -1,5 +1,8 @@
-// Darstellung der GitHub-Daten: Profil und Repo-Karten mit Pagination und Sortierung.
-import { getProfile, getReposPage, RateLimitError } from './github-api.js';
+// Darstellung der GitHub-Daten: Profil, Repo-Karten mit Pagination, Token-Login und Kontingent.
+import {
+  getProfile, getReposPage, RateLimitError, AuthError,
+  getToken, verifyToken, clearToken, refreshRateLimit
+} from './github-api.js';
 import { clearCache } from './cache.js';
 import { el, formatDate } from '../utils.js';
 import { CONFIG } from '../config.js';
@@ -21,7 +24,15 @@ export function initGithub() {
     status: document.querySelector('[data-gh-status]'),
     more: document.querySelector('[data-gh-more]'),
     sort: document.querySelector('[data-gh-sort]'),
-    refresh: document.querySelector('[data-gh-refresh]')
+    refresh: document.querySelector('[data-gh-refresh]'),
+    quota: document.querySelector('[data-gh-quota]'),
+    quotaText: document.querySelector('[data-gh-quota-text]'),
+    authForm: document.querySelector('[data-gh-auth-form]'),
+    authDetails: document.querySelector('[data-gh-auth-details]'),
+    authError: document.querySelector('[data-gh-auth-error]'),
+    authConnected: document.querySelector('[data-gh-auth-connected]'),
+    authUser: document.querySelector('[data-gh-auth-user]'),
+    logout: document.querySelector('[data-gh-auth-logout]')
   };
   if (!dom.list) return;
 
@@ -30,6 +41,7 @@ export function initGithub() {
     return;
   }
 
+  initAuth();
   dom.more.addEventListener('click', loadNextPage);
   dom.sort.addEventListener('change', () => {
     state.sort = dom.sort.value;
@@ -47,6 +59,70 @@ function reloadAll() {
   dom.list.replaceChildren();
   loadProfile();
   loadNextPage();
+}
+
+/* Authentifizierung & Kontingent ------------------------------------------ */
+function initAuth() {
+  document.addEventListener('ratelimit', ({ detail }) => renderQuota(detail));
+  refreshRateLimit().catch(() => { dom.quotaText.textContent = 'nicht verfügbar'; });
+
+  dom.authForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const input = dom.authForm.elements.token;
+    const token = input.value.trim();
+    // Grobe Formatprüfung, bevor ein Request gesendet wird
+    if (!/^(gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}$/.test(token)) {
+      showAuthError(input, 'Das sieht nicht wie ein GitHub-Token aus. Es beginnt mit «github_pat_» oder «ghp_».');
+      return;
+    }
+    const button = dom.authForm.querySelector('button');
+    button.disabled = true;
+    try {
+      const user = await verifyToken(token);
+      input.value = '';
+      showAuthError(input, '');
+      dom.authDetails.open = false;
+      renderConnected(user.login);
+      reloadAll();
+    } catch (error) {
+      showAuthError(input, error instanceof AuthError
+        ? 'GitHub hat das Token abgelehnt. Prüfe, ob es kopiert und noch gültig ist.'
+        : 'Verbindung zu GitHub fehlgeschlagen. Versuch es später nochmals.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  dom.logout.addEventListener('click', () => {
+    clearToken();
+    renderConnected(null);
+    refreshRateLimit().catch(() => {});
+  });
+
+  // Token aus einer früheren Anmeldung in diesem Tab wiederverwenden
+  if (getToken()) {
+    verifyToken(getToken()).then((user) => renderConnected(user.login)).catch(() => renderConnected(null));
+  }
+}
+
+function showAuthError(input, message) {
+  dom.authError.textContent = message;
+  input.setAttribute('aria-invalid', String(Boolean(message)));
+}
+
+function renderConnected(login) {
+  dom.authConnected.classList.toggle('is-hidden', !login);
+  dom.authDetails.classList.toggle('is-hidden', Boolean(login));
+  dom.authUser.textContent = login ? `Verbunden als ${login}` : '';
+}
+
+function renderQuota({ remaining, limit, resetAt }) {
+  if (remaining === null || !limit) return;
+  const share = remaining / limit;
+  dom.quota.style.setProperty('--quota', share.toFixed(3));
+  dom.quota.classList.toggle('is-low', share < 0.15);
+  const time = resetAt.toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' });
+  dom.quotaText.textContent = `${remaining} von ${limit} Anfragen frei, erneuert um ${time}`;
 }
 
 async function loadProfile() {
@@ -151,7 +227,10 @@ function setStatus(message, isError = false) {
 function handleError(error) {
   if (error instanceof RateLimitError) {
     const time = error.resetAt.toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' });
-    setStatus(`GitHub-Limit erreicht. Ab ${time} Uhr geht es wieder.`, true);
+    setStatus(`GitHub-Limit erreicht. Ab ${time} Uhr geht es wieder, oder verbinde oben ein eigenes Token.`, true);
+  } else if (error instanceof AuthError) {
+    renderConnected(null);
+    setStatus('Das Token ist nicht mehr gültig und wurde entfernt. Die Daten werden ohne Anmeldung geladen.', true);
   } else {
     setStatus('GitHub-Daten konnten nicht geladen werden. Prüfe deine Verbindung und klicke auf «Neu laden».', true);
     console.error(error);
