@@ -8,6 +8,7 @@ import { initExperience } from './modules/experience.js';
 import { initSkills } from './modules/skills-chart.js';
 import { initProjects } from './modules/projects.js';
 import { initGithub } from './modules/github-view.js';
+import { initContactForm } from './modules/contact-form.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -17,6 +18,7 @@ initScrollProgress();
 initKineticType();
 initStats();
 initFooter();
+initContactForm();
 initCommandPalette();
 initMasterRecord();
 

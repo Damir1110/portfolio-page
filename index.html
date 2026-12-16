@@ -46,6 +46,7 @@
           <li><a class="nav__link" href="#skills">Skills</a></li>
           <li><a class="nav__link" href="#projects">Projekte</a></li>
           <li><a class="nav__link" href="#github">GitHub</a></li>
+          <li><a class="nav__link" href="#contact">Kontakt</a></li>
         </ul>
         <div class="nav__tools">
           <button class="kbd-button" type="button" data-palette-open aria-haspopup="dialog">
@@ -76,6 +77,7 @@
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#projects">Projekte ansehen</a>
+          <a class="btn btn--ghost" href="#contact">Kontakt aufnehmen</a>
         </div>
         <p class="hero__hint">
           <span class="hero__hint-pointer">Fahr mit der Maus über das Netz, um Fachbereich und IT zu verbinden.</span>
@@ -278,6 +280,48 @@
             <ul class="legend" data-gh-legend></ul>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <div class="contact__intro">
+          <h2 class="contact__title" id="contact-title">Lass uns reden.</h2>
+          <p>Eine offene Stelle, ein Projekt oder eine Frage? Schreib mir, ich antworte in der Regel innert zwei Tagen.</p>
+        </div>
+
+        <form class="form" novalidate data-contact-form>
+          <div class="form__field">
+            <label class="form__label" for="name">Name</label>
+            <input class="form__input" id="name" name="name" type="text" autocomplete="name" required minlength="2">
+            <p class="form__error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="email">E-Mail</label>
+            <input class="form__input" id="email" name="email" type="email" autocomplete="email" required>
+            <p class="form__error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="topic">Anliegen</label>
+            <select class="form__input" id="topic" name="topic" required>
+              <option value="">Bitte wählen</option>
+              <option value="Stelle">Stellenangebot</option>
+              <option value="Projekt">Projekt oder Zusammenarbeit</option>
+              <option value="Andere">Etwas anderes</option>
+            </select>
+            <p class="form__error" id="topic-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="message">Nachricht</label>
+            <textarea class="form__input form__input--area" id="message" name="message" rows="5" required minlength="20" maxlength="1000"></textarea>
+            <p class="form__counter" data-counter>0 / 1000</p>
+            <p class="form__error" id="message-error" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--primary" type="submit">Im E-Mail-Programm öffnen</button>
+          <p class="form__note">Deine Nachricht wird fertig vorbereitet in deinem E-Mail-Programm geöffnet. Du musst sie dort nur noch absenden.</p>
+          <p class="form__success is-hidden" role="status" data-form-success></p>
+        </form>
       </div>
     </section>
   </main>

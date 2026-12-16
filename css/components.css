@@ -1672,3 +1672,10 @@
     background: var(--color-surface);
   }
 }
+
+/* Kontakt: Hinweis zur Übergabe ans E-Mail-Programm --------------------- */
+.form__note {
+  margin: 0;
+  font-size: var(--fs-sm);
+  opacity: 0.75;
+}
