@@ -3,6 +3,7 @@
 import { CONFIG } from '../config.js';
 import { el } from '../utils.js';
 import { toggleTheme } from './ui.js';
+import { copyEmail } from './contact-form.js';
 import { toggleRecord } from './master-record.js';
 
 let dom = {};
@@ -21,6 +22,7 @@ function buildCommands() {
   return [
     ...sections.filter((s) => s.label),
     { label: 'Farbschema wechseln', group: 'Aktion', run: toggleTheme },
+    { label: 'E-Mail-Adresse kopieren', group: 'Aktion', run: copyEmail },
     { label: 'Profil als SAP-Stammdatensatz anzeigen', group: 'Aktion', run: toggleRecord },
     ...CONFIG.social.map(({ label, url }) => ({ label: `${label} öffnen`, group: 'Link', run: () => window.open(url, '_blank', 'noopener') })),
     { label: 'Nach oben', group: 'Aktion', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }

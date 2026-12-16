@@ -1,4 +1,5 @@
-// Kontakt: Formular mit Live-Validierung und Übergabe an das E-Mail-Programm.
+// Kontakt: Formular mit Live-Validierung, Übergabe an das E-Mail-Programm,
+// E-Mail-Adresse kopieren und digitale Visitenkarte (vCard) herunterladen.
 import { CONFIG } from '../config.js';
 
 const MESSAGES = {
@@ -8,8 +9,61 @@ const MESSAGES = {
   message: { valueMissing: 'Bitte schreib eine Nachricht.', tooShort: 'Die Nachricht braucht mindestens 20 Zeichen.' }
 };
 
+/* E-Mail kopieren ------------------------------------------------------------ */
+export async function copyEmail() {
+  const hint = document.querySelector('[data-copy-mail-hint]');
+  try {
+    await navigator.clipboard.writeText(CONFIG.contactEmail);
+    if (hint) hint.textContent = 'Kopiert';
+  } catch {
+    if (hint) hint.textContent = 'Kopieren nicht möglich, bitte markieren';
+  }
+  if (hint) setTimeout(() => { hint.textContent = 'Kopieren'; }, 2200);
+}
+
+function initCopyMail() {
+  const button = document.querySelector('[data-copy-mail]');
+  const text = document.querySelector('[data-copy-mail-text]');
+  if (!button || !text) return;
+  // Umbruch nur vor dem «@» erlauben, damit die Adresse auf schmalen Screens lesbar bleibt
+  const [local, domain] = CONFIG.contactEmail.split('@');
+  text.replaceChildren(local, document.createElement('wbr'), `@${domain}`);
+  button.setAttribute('aria-label', `E-Mail-Adresse ${CONFIG.contactEmail} kopieren`);
+  button.addEventListener('click', copyEmail);
+}
+
+/* vCard ---------------------------------------------------------------------- */
+/** Erzeugt eine vCard 3.0 im Browser und bietet sie als Download an. */
+export function downloadVCard() {
+  const { name, title, city, country } = CONFIG.vcard;
+  const [first, ...rest] = name.split(' ');
+  const lines = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `N:${rest.join(' ')};${first};;;`,
+    `FN:${name}`,
+    `TITLE:${title}`,
+    `EMAIL;TYPE=INTERNET:${CONFIG.contactEmail}`,
+    `ADR;TYPE=HOME:;;;${city};;;${country}`,
+    `URL:${location.origin}${location.pathname}`,
+    ...CONFIG.social.map(({ url }) => `URL:${url}`),
+    'END:VCARD'
+  ];
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `${name.replace(/\s+/g, '-')}.vcf`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
 /* Formular ------------------------------------------------------------------- */
 export function initContactForm() {
+  initCopyMail();
+  document.querySelector('[data-vcard]')?.addEventListener('click', downloadVCard);
+
   const form = document.querySelector('[data-contact-form]');
   if (!form) return;
 

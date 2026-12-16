@@ -859,14 +859,14 @@
   background: none;
   color: inherit;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.6rem);
+  font-size: clamp(1rem, 0.75rem + 1.2vw, 1.6rem);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--color-business);
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
   cursor: pointer;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .copy-mail__hint {
@@ -1671,6 +1671,24 @@
     transform: scale(1);
     background: var(--color-surface);
   }
+}
+
+/* Kontakt: Zusatzaktionen ------------------------------------------------- */
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.btn--on-ink {
+  border-color: var(--color-on-ink);
+  color: var(--color-on-ink);
+}
+
+.btn--on-ink:hover {
+  background: var(--color-on-ink);
+  color: var(--color-ink);
 }
 
 /* Kontakt: Hinweis zur Übergabe ans E-Mail-Programm --------------------- */
