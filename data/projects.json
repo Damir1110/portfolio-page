@@ -80,6 +80,12 @@
     ],
     "image": "assets/projects/aareblatt.webp",
     "imageAlt": "Titelseite der Übungszeitung Aareblatt mit rotem Hinweisbalken «Fiktive Übungsausgabe – enthält erfundene Artikel»",
+    "links": [
+      {
+        "label": "Zeitung lesen (PDF)",
+        "url": "assets/projects/aareblatt.pdf"
+      }
+    ],
     "quiz": {
       "title": "Echt oder erfunden?",
       "intro": "Sechs Schlagzeilen aus dem Aareblatt. Tippe bei jeder auf deine Vermutung.",
@@ -145,7 +151,7 @@
   },
   {
     "title": "Cloud vs. On-Premise Energy Report",
-    "year": "2026",
+    "year": "2025",
     "context": "Gruppenarbeit, Englisch",
     "description": "Wie viel Energie sparen Unternehmen, wenn sie in die Cloud wechseln? Mit eigenen Berechnungen für zwei Schweizer IT-Firmen.",
     "tags": [
