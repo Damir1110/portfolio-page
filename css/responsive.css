@@ -222,6 +222,10 @@
     aspect-ratio: 4 / 5;
   }
 
+  .hobbies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .bento__tile {
     padding: var(--space-4) var(--space-3);
   }
