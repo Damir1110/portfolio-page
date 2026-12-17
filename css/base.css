@@ -15,6 +15,7 @@
   --color-business: #e8a317;
   --color-it: #2b50e8;
   --color-on-ink: #f1f3ef;
+  --color-business-on-ink: var(--color-business);
   --color-error: #b42318;
   --color-success: #13804a;
   --gradient-bridge: linear-gradient(90deg, var(--color-business), var(--color-it));
@@ -56,6 +57,7 @@
   --color-business: #f2b940;
   --color-it: #7d97ff;
   --color-on-ink: #0e1a2e;
+  --color-business-on-ink: #946100; /* dunkles Safran auf hellen Flächen, Kontrast 4.5:1 */
   --color-error: #ff8f85;
   --color-success: #6fd39a;
 }

@@ -363,7 +363,7 @@
 }
 
 .marquee__track li:nth-child(odd) {
-  color: var(--color-business);
+  color: var(--color-business-on-ink);
 }
 
 .marquee:hover .marquee__track {
