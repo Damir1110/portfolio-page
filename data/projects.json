@@ -150,16 +150,6 @@
     ]
   },
   {
-    "title": "Cloud vs. On-Premise Energy Report",
-    "year": "2025",
-    "context": "Gruppenarbeit, Englisch",
-    "description": "Wie viel Energie sparen Unternehmen, wenn sie in die Cloud wechseln? Mit eigenen Berechnungen für zwei Schweizer IT-Firmen.",
-    "tags": [
-      "Cloud",
-      "Nachhaltigkeit"
-    ]
-  },
-  {
     "title": "OWASP Juice Shop",
     "year": "2026",
     "context": "Security-Modul",
@@ -192,6 +182,36 @@
         "label": "Code auf GitHub",
         "url": "https://github.com/Damir1110/portfolio-page"
       }
+    ]
+  },
+  {
+    "title": "Cloud vs. On-Premise Energy Report",
+    "year": "2025",
+    "context": "Gruppenarbeit, Englisch",
+    "description": "Wie viel Energie sparen Unternehmen, wenn sie in die Cloud wechseln? Mit eigenen Berechnungen für zwei Schweizer IT-Firmen.",
+    "tags": [
+      "Cloud",
+      "Nachhaltigkeit"
+    ]
+  },
+  {
+    "title": "EFG – Plattform für Gamer",
+    "year": "2022",
+    "context": "Semesterarbeit Anforderungsspezifikation, BFH",
+    "description": "Anforderungsspezifikation für die fiktive E-Company, einen Elektronikanbieter mit 15 Standorten in der DACH-Region und Hauptsitz in Zürich. Die geplante Plattform EFG sammelt die Fortschritte von Gamern, zeigt Verbesserungsvorschläge, bietet Trainings mit Trainern und Turniere an und verbindet das mit dem Shop für Gaming-Equipment.",
+    "tags": [
+      "Requirements",
+      "Gaming"
+    ]
+  },
+  {
+    "title": "Ladestationen an Endhaltestellen",
+    "year": "2022",
+    "context": "Gruppenarbeit, Themensponsor PostAuto AG",
+    "description": "Business Case Studie zu Elektroladestationen an Endhaltestellen in topografisch anspruchsvollen Lagen, erarbeitet in einer Gruppe mit der PostAuto AG als Themensponsor.",
+    "tags": [
+      "Business Case",
+      "Nachhaltigkeit"
     ]
   }
 ]
