@@ -1,0 +1,84 @@
+/* ==========================================================================
+   not-found.css – eigene Fehlerseite (404) im Stil der Portfolioseite
+   ========================================================================== */
+
+.not-found {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-4);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: var(--space-6);
+}
+
+.not-found__poles {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(100%, 420px);
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+/* Die Linie zwischen den Polen ist in der Mitte unterbrochen */
+.not-found__gap {
+  flex: 1;
+  height: 2px;
+  background:
+    linear-gradient(90deg, var(--color-business), var(--color-business)) left / 38% 100% no-repeat,
+    linear-gradient(90deg, var(--color-it), var(--color-it)) right / 38% 100% no-repeat;
+}
+
+.not-found__title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.6rem, 1.4rem + 5vw, 5.5rem);
+  font-variation-settings: "wdth" 94, "opsz" 96;
+  hyphens: manual;
+}
+
+.not-found__lead {
+  max-width: 46ch;
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+/* Meldung im Stil der SAP-Statusleiste */
+.status-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--fs-sm);
+}
+
+.status-bar__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--color-error);
+  color: var(--color-surface);
+  font-weight: 700;
+}
+
+.status-bar__path {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

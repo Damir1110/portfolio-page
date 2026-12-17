@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seite nicht gefunden – Damir Hasanovic</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f1f3ef">
+  <!-- Absolute Pfade: GitHub Pages zeigt diese Seite für jede unbekannte Adresse, auch in Unterordnern -->
+  <link rel="icon" href="/portfolio-page/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="/portfolio-page/css/base.css">
+  <link rel="stylesheet" href="/portfolio-page/css/layout.css">
+  <link rel="stylesheet" href="/portfolio-page/css/components.css">
+  <link rel="stylesheet" href="/portfolio-page/css/not-found.css">
+</head>
+<body>
+  <main class="not-found container" id="main">
+    <p class="not-found__poles" aria-hidden="true">
+      <span class="pole pole--business">Fachbereich</span>
+      <span class="not-found__gap"></span>
+      <span class="pole pole--it">IT</span>
+    </p>
+
+    <h1 class="not-found__title">Hier ist die Verbindung abgerissen.</h1>
+    <p class="not-found__lead">Diese Seite gibt es nicht oder nicht mehr. Vielleicht ein Tippfehler in der Adresse?</p>
+
+    <p class="status-bar" role="status">
+      <span class="status-bar__icon" aria-hidden="true">!</span>
+      <span>Kein Datensatz zu <code class="status-bar__path" data-missing-path>dieser Adresse</code> gefunden (Meldung 404)</span>
+    </p>
+
+    <div class="not-found__actions">
+      <a class="btn btn--primary" href="/portfolio-page/">Zur Startseite</a>
+      <a class="btn btn--ghost" href="/portfolio-page/#projects">Projekte ansehen</a>
+    </div>
+  </main>
+
+  <script type="module" src="/portfolio-page/js/not-found.js"></script>
+</body>
+</html>
