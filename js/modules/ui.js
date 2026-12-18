@@ -58,9 +58,21 @@ export function initNavigation() {
   const menu = document.getElementById('nav-menu');
   const links = [...document.querySelectorAll('.nav__link')];
 
+  let lockedScrollY = 0;
+
   const setOpen = (open) => {
+    if (open === menu.classList.contains('is-open')) return;
+    if (open) {
+      // Scrollposition merken, damit die Seite beim Schliessen an derselben Stelle steht
+      lockedScrollY = window.scrollY;
+      document.body.style.setProperty('--scroll-lock-top', `-${lockedScrollY}px`);
+    }
     menu.classList.toggle('is-open', open);
     document.documentElement.classList.toggle('is-menu-open', open);
+    if (!open) {
+      document.body.style.removeProperty('--scroll-lock-top');
+      window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
+    }
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
   };

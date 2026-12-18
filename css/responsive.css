@@ -89,10 +89,18 @@
     transform: none;
   }
 
-  /* Seite dahinter scrollt nicht mit, solange das Menü offen ist */
-  .is-menu-open,
+  /* Seite dahinter scrollt nicht mit, solange das Menü offen ist.
+     Body wird an der aktuellen Position fixiert (statt overflow: hidden),
+     sonst verliert der Sticky-Header auf iOS seinen Platz oben */
   .is-menu-open body {
-    overflow: hidden;
+    position: fixed;
+    inset-inline: 0;
+    top: var(--scroll-lock-top, 0);
+  }
+
+  /* Header bei offenem Menü deckend, damit nichts durchscheint */
+  .is-menu-open .site-header::before {
+    background: var(--color-bg);
   }
 
   .nav__list {
