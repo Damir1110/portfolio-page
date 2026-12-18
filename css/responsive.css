@@ -75,6 +75,8 @@
     justify-content: space-between;
     padding: var(--space-4);
     background: var(--color-bg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-12px);
@@ -85,6 +87,12 @@
     opacity: 1;
     visibility: visible;
     transform: none;
+  }
+
+  /* Seite dahinter scrollt nicht mit, solange das Menü offen ist */
+  .is-menu-open,
+  .is-menu-open body {
+    overflow: hidden;
   }
 
   .nav__list {

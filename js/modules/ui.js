@@ -60,6 +60,7 @@ export function initNavigation() {
 
   const setOpen = (open) => {
     menu.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('is-menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
   };
