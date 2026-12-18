@@ -79,6 +79,29 @@ export function initNavigation() {
 
   toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
   links.forEach((link) => link.addEventListener('click', () => setOpen(false)));
+
+  // Interne Links sanft anspringen, ohne «#bereich» in die Adresse zu schreiben.
+  // So startet ein Neuladen immer oben beim Namen, auch auf dem iPhone.
+  history.scrollRestoration = 'manual';
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    const target = link?.hash && document.querySelector(link.hash);
+    if (!target || event.defaultPrevented) return;
+    event.preventDefault();
+    setOpen(false);
+    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    // Fokus für Tastatur und Screenreader mitnehmen, ohne nochmals zu springen
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  });
+
+  // Kommt jemand über einen Link mit «#bereich», springt der Browser dorthin;
+  // danach wird die Adresse bereinigt, damit Neuladen wieder oben beginnt
+  if (window.location.hash) {
+    window.addEventListener('load', () => {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }, { once: true });
+  }
   menu.querySelector('[data-palette-open]')?.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
 

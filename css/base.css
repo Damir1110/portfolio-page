@@ -143,6 +143,11 @@ a:hover {
   border-radius: 4px;
 }
 
+/* Bereiche, die per Link den Fokus bekommen, zeigen keinen Rahmen */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 ::selection {
   background: var(--color-business);
   color: #14213d;
