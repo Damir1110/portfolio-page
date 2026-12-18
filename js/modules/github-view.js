@@ -38,11 +38,6 @@ export function initGithub() {
   };
   if (!dom.list) return;
 
-  if (CONFIG.githubUser.startsWith('DEIN-')) {
-    setStatus('Bitte in js/config.js deinen GitHub-Benutzernamen eintragen.', true);
-    return;
-  }
-
   initAuth();
   dom.more.addEventListener('click', loadNextPage);
   dom.sort.addEventListener('change', () => {
