@@ -13,8 +13,10 @@ let selected = 0;
 let lastFocus = null;
 
 function buildCommands() {
+  // Gleiche Namen wie in der Navigation, damit man sich überall gleich zurechtfindet
+  const navLabel = (id) => document.querySelector(`.nav__link[href="#${id}"]`)?.textContent.trim();
   const sections = [...document.querySelectorAll('main section[id]')].map((section) => ({
-    label: section.querySelector('h2, h1')?.getAttribute('aria-label') || section.querySelector('h2, h1')?.textContent.trim(),
+    label: section.id === 'hero' ? 'Start' : navLabel(section.id) || section.querySelector('h2')?.textContent.trim(),
     group: 'Bereich',
     run: () => section.scrollIntoView({ behavior: 'smooth' })
   }));
@@ -24,8 +26,7 @@ function buildCommands() {
     { label: 'Farbschema wechseln', group: 'Aktion', run: toggleTheme },
     { label: 'E-Mail-Adresse kopieren', group: 'Aktion', run: copyEmail },
     { label: 'Profil als SAP-Stammdatensatz anzeigen', group: 'Aktion', run: toggleRecord },
-    ...CONFIG.social.map(({ label, url }) => ({ label: `${label} öffnen`, group: 'Link', run: () => window.open(url, '_blank', 'noopener') })),
-    { label: 'Nach oben', group: 'Aktion', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }
+    ...CONFIG.social.map(({ label, url }) => ({ label: `${label} öffnen`, group: 'Link', run: () => window.open(url, '_blank', 'noopener') }))
   ];
 }
 
@@ -111,6 +112,7 @@ function onInputKey(event) {
     event.preventDefault();
     if (visible.length) execute(selected);
   } else if (event.key === 'Escape') {
+    event.preventDefault(); // Esc schliesst nur das Menü
     close();
   } else if (event.key === 'Tab') {
     event.preventDefault(); // Fokus bleibt im Dialog
